@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090A0F">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Velocity Studio Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Anton&family=Bebas+Neue&family=Montserrat:wght@600;900&family=Cinzel:wght@700&family=Orbitron:wght@700;900&family=Oswald:wght@600;700&family=Playfair+Display:wght@700&family=Bangers&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/studio-layout.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     SPRITE DE ÍCONES (SVG vetorial, estilo Lucide) — uso: <svg class="icon"><use href="#i-nome"/></svg>
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="grad-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#grad-accent)"/><path d="M17.5 5 8 18h6.5L13.5 27 24 13.5h-6.8z" fill="#06080C"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-skip-back" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></symbol>
+  <symbol id="i-skip-fwd" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+  <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-volume-x" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-unlink" viewBox="0 0 24 24"><path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="8" y1="2" x2="8" y2="5"/><line x1="2" y1="8" x2="5" y2="8"/><line x1="16" y1="19" x2="16" y2="22"/><line x1="19" y1="16" x2="22" y2="16"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></symbol>
+  <symbol id="i-rewind" viewBox="0 0 24 24"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></symbol>
+  <symbol id="i-trim-l" viewBox="0 0 24 24"><path d="M9 4v16"/><path d="m5 9-3 3 3 3"/><path d="M13 7h8"/><path d="M13 12h8"/><path d="M13 17h8"/></symbol>
+  <symbol id="i-trim-r" viewBox="0 0 24 24"><path d="M15 4v16"/><path d="m19 9 3 3-3 3"/><path d="M3 7h8"/><path d="M3 12h8"/><path d="M3 17h8"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- =================================================================
+       TOPBAR
+       ================================================================= -->
+  <header class="topbar" id="topbar">
+    <div class="tb-left">
+      <div class="brand" aria-label="Velocity Studio Pro">
+        <svg class="logo"><use href="#logo"/></svg>
+        <span class="brand-name">Velocity<b>Studio</b><em>PRO</em></span>
+      </div>
+      <div class="menu-wrap">
+        <button class="btn btn-ghost" id="btn-project-menu" aria-haspopup="menu" aria-expanded="false">
+          <svg class="icon"><use href="#i-folder"/></svg><span class="hide-sm">Projeto</span><svg class="icon icon-sm"><use href="#i-chev-down"/></svg>
+        </button>
+        <div class="menu" id="project-menu" role="menu" hidden>
+          <button role="menuitem" data-action="project:new"><svg class="icon"><use href="#i-plus"/></svg>Novo projeto</button>
+          <button role="menuitem" data-action="project:open"><svg class="icon"><use href="#i-folder"/></svg>Meus projetos…</button>
+          <button role="menuitem" data-action="project:duplicate"><svg class="icon"><use href="#i-copy"/></svg>Duplicar projeto</button>
+          <hr>
+          <button role="menuitem" data-action="project:export-file"><svg class="icon"><use href="#i-download"/></svg>Salvar arquivo do projeto (.vsp)</button>
+          <button role="menuitem" data-action="project:import-file"><svg class="icon"><use href="#i-upload"/></svg>Abrir arquivo do projeto…</button>
+          <hr>
+          <button role="menuitem" data-action="project:delete" class="danger"><svg class="icon"><use href="#i-trash"/></svg>Excluir este projeto</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tb-center">
+      <input class="input input-ghost" id="project-name" data-setting="name" value="Meu Projeto" maxlength="80" aria-label="Nome do projeto" spellcheck="false">
+      <span class="save-status" id="save-status"><i class="save-dot" id="save-dot" data-state="saved"></i><span id="save-text">Salvo</span></span>
+    </div>
+
+    <div class="tb-right">
+      <button class="btn-icon" id="btn-undo" data-tip="Desfazer (Ctrl+Z)" aria-label="Desfazer" disabled><svg class="icon"><use href="#i-undo"/></svg></button>
+      <button class="btn-icon" id="btn-redo" data-tip="Refazer (Ctrl+Y)" aria-label="Refazer" disabled><svg class="icon"><use href="#i-redo"/></svg></button>
+      <select class="select tb-select" id="sel-aspect" data-setting="aspect" aria-label="Proporção do projeto">
+        <option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option><option value="4:5">4:5</option><option value="21:9">21:9</option>
+      </select>
+      <button class="btn-icon hide-sm" data-open-modal="modal-shortcuts" data-tip="Atalhos (?)" aria-label="Atalhos de teclado"><svg class="icon"><use href="#i-keyboard"/></svg></button>
+      <button class="btn btn-primary" id="btn-export" data-open-modal="modal-export"><svg class="icon"><use href="#i-download"/></svg><span>Exportar</span></button>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       ÁREA DE TRABALHO
+       ================================================================= -->
+  <main class="workspace" id="workspace">
+
+    <!-- Trilho de abas (vira barra inferior no celular) -->
+    <nav class="rail" id="rail" aria-label="Ferramentas">
+      <button class="rail-btn active" data-left-tab="media"><svg class="icon icon-lg"><use href="#i-folder"/></svg><span>Mídia</span></button>
+      <button class="rail-btn" data-left-tab="audio"><svg class="icon icon-lg"><use href="#i-music"/></svg><span>Áudio</span></button>
+      <button class="rail-btn" data-left-tab="text"><svg class="icon icon-lg"><use href="#i-type"/></svg><span>Texto</span></button>
+      <button class="rail-btn" data-left-tab="effects"><svg class="icon icon-lg"><use href="#i-sparkles"/></svg><span>Efeitos</span></button>
+      <button class="rail-btn" data-left-tab="transitions"><svg class="icon icon-lg"><use href="#i-shuffle"/></svg><span>Transições</span></button>
+      <button class="rail-btn" data-left-tab="color"><svg class="icon icon-lg"><use href="#i-palette"/></svg><span>Cor / LUT</span></button>
+      <button class="rail-btn" data-left-tab="velocity"><svg class="icon icon-lg"><use href="#i-gauge"/></svg><span>Velocity</span></button>
+      <button class="rail-btn" data-left-tab="adjust"><svg class="icon icon-lg"><use href="#i-layers"/></svg><span>Ajuste</span></button>
+      <button class="rail-btn rail-inspector" id="btn-open-inspector"><svg class="icon icon-lg"><use href="#i-sliders"/></svg><span>Editar</span></button>
+    </nav>
+
+    <!-- Painel esquerdo: bibliotecas -->
+    <aside class="panel panel-left" id="panel-left" aria-label="Biblioteca">
+      <div class="sheet-grab" data-sheet-close></div>
+      <div class="panel-head">
+        <h2 id="panel-left-title">Mídia</h2>
+        <div class="search" id="lib-search-wrap"><svg class="icon icon-sm"><use href="#i-search"/></svg><input id="lib-search" type="search" placeholder="Buscar…" aria-label="Buscar na biblioteca" autocomplete="off"></div>
+        <button class="btn-icon sheet-close" data-sheet-close aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="panel-body">
+
+        <!-- MÍDIA -->
+        <section class="lib-pane" data-left-panel="media">
+          <div class="lib-group">
+            <button class="btn btn-primary btn-block btn-lg" id="btn-import"><svg class="icon"><use href="#i-plus"/></svg>Importar vídeo, áudio ou foto</button>
+            <div class="dropzone" id="dropzone"><svg class="icon icon-lg"><use href="#i-upload"/></svg><span>ou arraste os arquivos aqui</span></div>
+          </div>
+          <div class="lib-group">
+            <div class="chips" id="asset-filter">
+              <button class="chip active" data-filter="all">Tudo</button><button class="chip" data-filter="video">Vídeo</button><button class="chip" data-filter="audio">Áudio</button><button class="chip" data-filter="image">Fotos</button>
+            </div>
+          </div>
+          <div class="lib-group"><div class="lib-grid lib-grid-wide" id="asset-grid"></div></div>
+          <div class="empty" id="asset-empty"><svg class="icon"><use href="#i-film"/></svg><p><b>Nenhuma mídia ainda.</b><br>Importe os clipes do jogo e a música para começar a editar.</p></div>
+        </section>
+
+        <!-- ÁUDIO -->
+        <section class="lib-pane" data-left-panel="audio" hidden>
+          <div class="lib-group">
+            <button class="btn btn-primary btn-block btn-lg" data-import="audio"><svg class="icon"><use href="#i-music"/></svg>Importar música / áudio</button>
+            <p class="hint" style="margin-top:10px">Depois de colocar o áudio na timeline, use <b>Detectar batidas</b> para criar marcadores que “grudam” seus cortes no ritmo.</p>
+          </div>
+          <div class="lib-group"><h3>Seus áudios</h3><div class="lib-grid lib-grid-wide" id="audio-grid"></div></div>
+          <div class="empty" id="audio-empty"><svg class="icon"><use href="#i-music"/></svg><p><b>Sem áudios.</b><br>Importe uma música para começar.</p></div>
+        </section>
+
+        <!-- TEXTO -->
+        <section class="lib-pane" data-left-panel="text" hidden>
+          <div class="lib-group"><button class="btn btn-block btn-lg" data-text-style="default"><svg class="icon"><use href="#i-plus"/></svg>Texto simples</button></div>
+          <div class="lib-group"><h3>YouTube · Retenção</h3><div class="lib-grid lib-grid-wide">
+            <button class="card" data-text-style="mrbeast" data-name="MrBeast Impact"><span class="tpv"><b class="tp-mrbeast">GOLAÇO</b></span><span class="name">MrBeast Impact</span></button>
+            <button class="card" data-text-style="hormozi" data-name="Hormozi Captions"><span class="tpv"><b class="tp-hormozi">É <em>GOL</em></b></span><span class="name">Hormozi Captions</span></button>
+            <button class="card" data-text-style="documentary" data-name="Clean Documentary"><span class="tpv light"><b class="tp-docu">Documentário</b></span><span class="name">Clean Documentary</span></button>
+            <button class="card" data-text-style="gaming" data-name="Gaming Glitch RGB"><span class="tpv"><b class="tp-gaming">GAMER</b></span><span class="name">Gaming Glitch RGB</span></button>
+            <button class="card" data-text-style="news" data-name="Breaking News"><span class="tpv"><b class="tp-news">Urgente</b></span><span class="name">Breaking News</span></button>
+            <button class="card" data-text-style="subscribe" data-name="Subscribe / Like"><span class="tpv"><b class="tp-subscribe">INSCREVA-SE</b></span><span class="name">Subscribe / Like</span></button>
+          </div></div>
+          <div class="lib-group"><h3>Edits de Futebol</h3><div class="lib-grid lib-grid-wide">
+            <button class="card" data-text-style="chrome" data-name="Chrome Metallic"><span class="tpv"><b class="tp-chrome">MESSI</b></span><span class="name">Chrome Metallic</span></button>
+            <button class="card" data-text-style="neon" data-name="Neon Cyan/Pink"><span class="tpv"><b class="tp-neon">CR7</b></span><span class="name">Neon Cyan / Pink</span></button>
+            <button class="card" data-text-style="outline" data-name="Outline Vazado"><span class="tpv"><b class="tp-outline">NEYMAR</b></span><span class="name">Outline Vazado Bold</span></button>
+            <button class="card" data-text-style="fire" data-name="Fire / Gold"><span class="tpv"><b class="tp-fire">HAALAND</b></span><span class="name">Fire / Gold Gradient</span></button>
+            <button class="card" data-text-style="cinzel" data-name="Cinzel Epic"><span class="tpv"><b class="tp-cinzel">LEGEND</b></span><span class="name">Cinzel Epic Trailer</span></button>
+            <button class="card" data-text-style="tracking" data-name="Minimalist Tracking"><span class="tpv"><b class="tp-tracking">Mbappé</b></span><span class="name">Minimalist Tracking</span></button>
+          </div></div>
+          <div class="lib-group"><h3>Mais estilos</h3><div class="lib-grid lib-grid-wide">
+            <button class="card" data-text-style="cinema-sub" data-name="Legenda Cinema"><span class="tpv light"><b class="tp-cinema">Legenda clássica</b></span><span class="name">Legenda Cinema</span></button>
+            <button class="card" data-text-style="karaoke" data-name="Karaokê"><span class="tpv"><b class="tp-karaoke">VAI <em>TIME</em></b></span><span class="name">Karaokê Highlight</span></button>
+            <button class="card" data-text-style="synthwave" data-name="Synthwave"><span class="tpv"><b class="tp-synth">RETRO</b></span><span class="name">Synthwave 80s</span></button>
+            <button class="card" data-text-style="comic" data-name="Comic Pop"><span class="tpv"><b class="tp-comic">POW!</b></span><span class="name">Comic Pop</span></button>
+            <button class="card" data-text-style="typewriter" data-name="Typewriter"><span class="tpv"><b class="tp-typewriter">escrevendo</b></span><span class="name">Typewriter Mono</span></button>
+            <button class="card" data-text-style="pill" data-name="Pill Label"><span class="tpv"><b class="tp-pill">Placar 2 x 1</b></span><span class="name">Pill Label</span></button>
+            <button class="card" data-text-style="sunset" data-name="Sunset Gradient"><span class="tpv"><b class="tp-sunset">SUNSET</b></span><span class="name">Sunset Gradient</span></button>
+            <button class="card" data-text-style="ice" data-name="Ice Frost"><span class="tpv"><b class="tp-ice">FROZEN</b></span><span class="name">Ice Frost</span></button>
+            <button class="card" data-text-style="horror" data-name="Blood Horror"><span class="tpv"><b class="tp-horror">TERROR</b></span><span class="name">Blood Horror</span></button>
+            <button class="card" data-text-style="luxury" data-name="Gold Luxury"><span class="tpv"><b class="tp-luxury">Luxury</b></span><span class="name">Gold Luxury</span></button>
+            <button class="card" data-text-style="vaporwave" data-name="Vaporwave"><span class="tpv"><b class="tp-vapor">VAPOR</b></span><span class="name">Vaporwave</span></button>
+            <button class="card" data-text-style="extrude" data-name="3D Extrude"><span class="tpv"><b class="tp-extrude">3D</b></span><span class="name">3D Extrude</span></button>
+            <button class="card" data-text-style="sticker" data-name="Sticker"><span class="tpv"><b class="tp-sticker">STICKER</b></span><span class="name">Sticker Branco</span></button>
+            <button class="card" data-text-style="glass" data-name="Glass Lower Third"><span class="tpv light"><b class="tp-glass">Lower Third</b></span><span class="name">Glass Lower Third</span></button>
+            <button class="card" data-text-style="lime" data-name="Lime Pop"><span class="tpv"><b class="tp-lime">LIME</b></span><span class="name">Lime Pop</span></button>
+          </div></div>
+        </section>
+
+        <!-- EFEITOS -->
+        <section class="lib-pane" data-left-panel="effects" hidden>
+          <p class="hint lib-note">Selecione um clipe (ou camada de ajuste) e toque no efeito para empilhar. Todos rodam na GPU.</p>
+          <div class="lib-group"><h3>Impacto · Edits de Futebol</h3><div class="lib-grid">
+            <button class="card" data-effect="motion-blur" data-name="Motion Blur"><span class="scene fx-motionblur"></span><span class="name">Motion Blur</span></button>
+            <button class="card" data-effect="shake-impact" data-name="Shake Impact Hit"><span class="scene fx-shake-impact"></span><span class="name">Shake Impact</span></button>
+            <button class="card" data-effect="shake-handheld" data-name="Shake Handheld"><span class="scene fx-shake-hand"></span><span class="name">Shake Handheld</span></button>
+            <button class="card" data-effect="shake-earthquake" data-name="Shake Earthquake"><span class="scene fx-shake-quake"></span><span class="name">Earthquake</span></button>
+            <button class="card" data-effect="motion-tile" data-name="Motion Tile"><span class="scene fx-tile"></span><span class="name">Motion Tile</span></button>
+            <button class="card" data-effect="zoom-punch" data-name="Zoom Punch"><span class="scene fx-zoompunch"></span><span class="name">Zoom Punch</span></button>
+            <button class="card" data-effect="flash-strobe" data-name="Flash / Strobe"><span class="scene fx-flash"></span><span class="name">Flash / Strobe</span></button>
+            <button class="card" data-effect="rgb-split" data-name="RGB Split"><span class="scene fx-rgb"></span><span class="name">RGB Split</span></button>
+            <button class="card" data-effect="rgb-radial" data-name="RGB Radial"><span class="scene fx-rgb-radial"></span><span class="name">RGB Radial</span></button>
+            <button class="card" data-effect="echo-ghost" data-name="Echo / Ghost"><span class="scene fx-echo"></span><span class="name">Echo / Ghost</span></button>
+          </div></div>
+          <div class="lib-group"><h3>Glow · Luz · Atmosfera</h3><div class="lib-grid">
+            <button class="card" data-effect="deep-glow" data-name="Deep Glow"><span class="scene fx-glow"></span><span class="name">Deep Glow</span></button>
+            <button class="card" data-effect="edge-glow" data-name="Edge Glow Neon"><span class="scene fx-edge"></span><span class="name">Edge Glow</span></button>
+            <button class="card" data-effect="god-rays" data-name="God Rays"><span class="scene fx-rays"></span><span class="name">God Rays</span></button>
+            <button class="card" data-effect="lens-flare" data-name="Lens Flare"><span class="scene fx-flare"></span><span class="name">Lens Flare</span></button>
+            <button class="card" data-effect="halation" data-name="Halation 35mm"><span class="scene fx-halation"></span><span class="name">Halation</span></button>
+          </div></div>
+          <div class="lib-group"><h3>Distorção · Lentes</h3><div class="lib-grid">
+            <button class="card" data-effect="fisheye" data-name="Fisheye"><span class="scene fx-fisheye"></span><span class="name">Fisheye</span></button>
+            <button class="card" data-effect="wave-warp" data-name="Wave Warp"><span class="scene fx-wave"></span><span class="name">Wave Warp</span></button>
+            <button class="card" data-effect="swirl" data-name="Swirl / Vortex"><span class="scene fx-swirl"></span><span class="name">Swirl</span></button>
+            <button class="card" data-effect="glitch" data-name="Glitch Digital"><span class="scene fx-glitch"></span><span class="name">Glitch</span></button>
+            <button class="card" data-effect="pixelate" data-name="Pixelate"><span class="scene fx-pixel"></span><span class="name">Pixelate</span></button>
+            <button class="card" data-effect="mirror" data-name="Mirror"><span class="scene fx-mirror"></span><span class="name">Mirror</span></button>
+            <button class="card" data-effect="kaleidoscope" data-name="Kaleidoscope"><span class="scene fx-kaleido"></span><span class="name">Kaleidoscope</span></button>
+          </div></div>
+          <div class="lib-group"><h3>Desfoque · Nitidez</h3><div class="lib-grid">
+            <button class="card" data-effect="gaussian-blur" data-name="Gaussian Blur HD"><span class="scene fx-blur"></span><span class="name">Gaussian Blur</span></button>
+            <button class="card" data-effect="radial-blur" data-name="Radial Zoom Blur"><span class="scene fx-rblur"></span><span class="name">Radial Blur</span></button>
+            <button class="card" data-effect="tilt-shift" data-name="Tilt-Shift"><span class="scene fx-tilt"></span><span class="name">Tilt-Shift</span></button>
+            <button class="card" data-effect="sharpen" data-name="Sharpen Pro"><span class="scene fx-sharpen"></span><span class="name">Sharpen Pro 4K</span></button>
+          </div></div>
+        </section>
+
+        <!-- TRANSIÇÕES -->
+        <section class="lib-pane" data-left-panel="transitions" hidden>
+          <p class="hint lib-note">Selecione o clipe que vem <b>depois</b> do corte e toque na transição.</p>
+          <div class="lib-group"><div class="lib-grid">
+            <button class="card" data-transition="dissolve" data-name="Cross Dissolve"><span class="scene tr tr-fade"><i></i></span><span class="name">Cross Dissolve</span></button>
+            <button class="card" data-transition="dip-black" data-name="Dip to Black"><span class="scene tr tr-dip-black"></span><span class="name">Dip to Black</span></button>
+            <button class="card" data-transition="dip-white" data-name="Dip to White"><span class="scene tr tr-dip-white"></span><span class="name">Dip to White</span></button>
+            <button class="card" data-transition="whip-left" data-name="Whip Pan ←"><span class="scene tr tr-whip-l"></span><span class="name">Whip Pan ←</span></button>
+            <button class="card" data-transition="whip-right" data-name="Whip Pan →"><span class="scene tr tr-whip-r"></span><span class="name">Whip Pan →</span></button>
+            <button class="card" data-transition="whip-up" data-name="Whip Pan ↑"><span class="scene tr tr-whip-u"></span><span class="name">Whip Pan ↑</span></button>
+            <button class="card" data-transition="whip-down" data-name="Whip Pan ↓"><span class="scene tr tr-whip-d"></span><span class="name">Whip Pan ↓</span></button>
+            <button class="card" data-transition="zoom-in-blur" data-name="Zoom In Blur"><span class="scene tr tr-zoom-in"></span><span class="name">Zoom In Blur</span></button>
+            <button class="card" data-transition="zoom-out-blur" data-name="Zoom Out Blur"><span class="scene tr tr-zoom-out"></span><span class="name">Zoom Out Blur</span></button>
+            <button class="card" data-transition="spin-360" data-name="Spin 360°"><span class="scene tr tr-spin"></span><span class="name">Spin 360°</span></button>
+            <button class="card" data-transition="glitch-cut" data-name="Glitch Cut"><span class="scene tr tr-glitch"></span><span class="name">Glitch Cut</span></button>
+            <button class="card" data-transition="flash-burn" data-name="Flash Burn"><span class="scene tr tr-flash"></span><span class="name">Flash Burn</span></button>
+            <button class="card" data-transition="luma-fade" data-name="Luma Fade"><span class="scene tr tr-luma"></span><span class="name">Luma Fade</span></button>
+            <button class="card" data-transition="split-screen" data-name="Split Screen"><span class="scene tr tr-split"></span><span class="name">Split Screen</span></button>
+            <button class="card" data-transition="page-curl" data-name="Page Curl"><span class="scene tr tr-curl"></span><span class="name">Page Curl</span></button>
+            <button class="card" data-transition="radial-wipe" data-name="Radial Wipe"><span class="scene tr tr-radial"></span><span class="name">Radial Wipe</span></button>
+            <button class="card" data-transition="linear-wipe" data-name="Linear Wipe"><span class="scene tr tr-wipe"></span><span class="name">Linear Wipe</span></button>
+            <button class="card" data-transition="push" data-name="Push"><span class="scene tr tr-push"></span><span class="name">Push</span></button>
+            <button class="card" data-transition="slide" data-name="Slide"><span class="scene tr tr-slide"></span><span class="name">Slide</span></button>
+            <button class="card" data-transition="pixelate-dissolve" data-name="Pixelate Dissolve"><span class="scene tr tr-pixel"></span><span class="name">Pixelate</span></button>
+            <button class="card" data-transition="rgb-split-cut" data-name="RGB Split Cut"><span class="scene tr tr-rgb"></span><span class="name">RGB Split Cut</span></button>
+            <button class="card" data-transition="shake-cut" data-name="Shake Cut"><span class="scene tr tr-shake"></span><span class="name">Shake Cut</span></button>
+          </div></div>
+          <div class="lib-group"><button class="btn btn-block" data-transition="none"><svg class="icon"><use href="#i-x"/></svg>Remover transição</button></div>
+        </section>
+
+        <!-- COR / LUT -->
+        <section class="lib-pane" data-left-panel="color" hidden>
+          <div class="lib-group">
+            <button class="btn btn-block" data-import="cube"><svg class="icon"><use href="#i-upload"/></svg>Importar LUT (.cube)</button>
+            <div class="lib-grid" id="custom-lut-grid" style="margin-top:8px"></div>
+          </div>
+          <div class="lib-group"><h3>Edits Esportivos</h3><div class="lib-grid">
+            <button class="card" data-lut="champions-night" data-name="Champions Night"><span class="scene lut" style="--f:saturate(1.3) contrast(1.15) brightness(.9);--o:linear-gradient(135deg,#0050FF,#00E5FF);--m:soft-light"></span><span class="name">Champions Night</span></button>
+            <button class="card" data-lut="4k-crisp-dark" data-name="4K Crisp Dark"><span class="scene lut" style="--f:contrast(1.35) saturate(1.1) brightness(.78);--o:linear-gradient(180deg,#000,#102040);--m:multiply"></span><span class="name">4K Crisp Dark</span></button>
+            <button class="card" data-lut="golden-hour" data-name="Golden Hour Stadium"><span class="scene lut" style="--f:saturate(1.3) contrast(1.05);--o:linear-gradient(135deg,#FFB300,#FF6A00);--m:soft-light"></span><span class="name">Golden Hour</span></button>
+            <button class="card" data-lut="neon-pitch" data-name="Neon Pitch"><span class="scene lut" style="--f:saturate(1.8) contrast(1.2) hue-rotate(-12deg);--o:linear-gradient(135deg,#00FF9D,#FF00C8);--m:color"></span><span class="name">Neon Pitch</span></button>
+            <button class="card" data-lut="hard-bw" data-name="Hard Contrast B&W"><span class="scene lut" style="--f:grayscale(1) contrast(1.7) brightness(.9)"></span><span class="name">Hard B&amp;W</span></button>
+            <button class="card" data-lut="aggro-red" data-name="Aggro Red"><span class="scene lut" style="--f:saturate(1.5) contrast(1.3);--o:linear-gradient(135deg,#FF0030,#7A0010);--m:soft-light"></span><span class="name">Aggro Red</span></button>
+            <button class="card" data-lut="ice-cold" data-name="Ice Cold"><span class="scene lut" style="--f:saturate(.8) contrast(1.15) brightness(1.05);--o:linear-gradient(135deg,#9FE8FF,#2E7DFF);--m:soft-light"></span><span class="name">Ice Cold</span></button>
+          </div></div>
+          <div class="lib-group"><h3>Cinema · YouTube</h3><div class="lib-grid">
+            <button class="card" data-lut="teal-orange" data-name="Teal &amp; Orange"><span class="scene lut" style="--f:contrast(1.15) saturate(1.25);--o:linear-gradient(90deg,#00A6A6,#FF8A2B);--m:soft-light"></span><span class="name">Teal &amp; Orange</span></button>
+            <button class="card" data-lut="portra-400" data-name="Kodak Portra 400"><span class="scene lut" style="--f:saturate(.9) contrast(.95) brightness(1.08) sepia(.15);--o:linear-gradient(135deg,#FFD9B0,#FFB38A);--m:soft-light"></span><span class="name">Kodak Portra 400</span></button>
+            <button class="card" data-lut="fuji-velvia" data-name="Fuji Velvia"><span class="scene lut" style="--f:saturate(1.9) contrast(1.2)"></span><span class="name">Fuji Velvia</span></button>
+            <button class="card" data-lut="cyberpunk" data-name="Cyberpunk 2077"><span class="scene lut" style="--f:saturate(1.7) contrast(1.25);--o:linear-gradient(135deg,#FF00A8,#00E5FF);--m:color"></span><span class="name">Cyberpunk 2077</span></button>
+            <button class="card" data-lut="moody-dark" data-name="Moody Dark"><span class="scene lut" style="--f:contrast(1.25) saturate(.7) brightness(.7);--o:linear-gradient(180deg,#0B1B2B,#000);--m:multiply"></span><span class="name">Moody Dark</span></button>
+            <button class="card" data-lut="clean-vlog" data-name="Clean Vlog Pro"><span class="scene lut" style="--f:saturate(1.15) contrast(1.05) brightness(1.1)"></span><span class="name">Clean Vlog Pro</span></button>
+            <button class="card" data-lut="vhs-90s" data-name="Vintage 90s VHS"><span class="scene lut" style="--f:saturate(1.3) contrast(.9) sepia(.25) blur(.4px);--o:linear-gradient(90deg,#FF6A88,#6AA6FF);--m:soft-light"></span><span class="name">Vintage 90s VHS</span></button>
+            <button class="card" data-lut="warm-sunset" data-name="Warm Sunset"><span class="scene lut" style="--f:saturate(1.3) brightness(1.05);--o:linear-gradient(180deg,#FF7A18,#AF002D);--m:soft-light"></span><span class="name">Warm Sunset</span></button>
+            <button class="card" data-lut="matrix-green" data-name="Matrix Green"><span class="scene lut" style="--f:saturate(.8) contrast(1.2);--o:linear-gradient(180deg,#00FF41,#003B00);--m:color"></span><span class="name">Matrix Green</span></button>
+            <button class="card" data-lut="bleach-bypass" data-name="Bleach Bypass"><span class="scene lut" style="--f:saturate(.45) contrast(1.5) brightness(.95)"></span><span class="name">Bleach Bypass</span></button>
+          </div></div>
+          <div class="lib-group"><h3>Extras</h3><div class="lib-grid">
+            <button class="card" data-lut="film-noir" data-name="Film Noir"><span class="scene lut" style="--f:grayscale(1) contrast(1.5) brightness(.75)"></span><span class="name">Film Noir</span></button>
+            <button class="card" data-lut="matte-fade" data-name="Faded Matte"><span class="scene lut" style="--f:contrast(.8) saturate(.85) brightness(1.1);--o:linear-gradient(180deg,#8A8FA8,#8A8FA8);--m:lighten"></span><span class="name">Faded Matte</span></button>
+            <button class="card" data-lut="pastel-dream" data-name="Pastel Dream"><span class="scene lut" style="--f:saturate(.8) brightness(1.2) contrast(.85);--o:linear-gradient(135deg,#FFC4E1,#C4E1FF);--m:soft-light"></span><span class="name">Pastel Dream</span></button>
+            <button class="card" data-lut="retro-70s" data-name="Golden Retro 70s"><span class="scene lut" style="--f:sepia(.5) saturate(1.4) contrast(.95);--o:linear-gradient(135deg,#FFB347,#C0392B);--m:soft-light"></span><span class="name">Retro 70s</span></button>
+            <button class="card" data-lut="arctic-blue" data-name="Arctic Blue"><span class="scene lut" style="--f:saturate(.7) brightness(1.08);--o:linear-gradient(180deg,#9AD8FF,#1D5FD0);--m:color"></span><span class="name">Arctic Blue</span></button>
+            <button class="card" data-lut="crimson-night" data-name="Crimson Night"><span class="scene lut" style="--f:contrast(1.3) brightness(.75);--o:linear-gradient(180deg,#4A0010,#16001A);--m:color-dodge"></span><span class="name">Crimson Night</span></button>
+            <button class="card" data-lut="emerald-forest" data-name="Emerald Forest"><span class="scene lut" style="--f:saturate(1.3) contrast(1.1);--o:linear-gradient(135deg,#00A86B,#0B3D2E);--m:soft-light"></span><span class="name">Emerald Forest</span></button>
+            <button class="card" data-lut="cross-process" data-name="Cross Process"><span class="scene lut" style="--f:saturate(1.6) contrast(1.3) hue-rotate(15deg);--o:linear-gradient(135deg,#FFE500,#00B7FF);--m:soft-light"></span><span class="name">Cross Process</span></button>
+            <button class="card" data-lut="sepia-classic" data-name="Sepia Classic"><span class="scene lut" style="--f:sepia(1) contrast(1.05)"></span><span class="name">Sepia Classic</span></button>
+            <button class="card" data-lut="magenta-dusk" data-name="Magenta Dusk"><span class="scene lut" style="--f:saturate(1.4);--o:linear-gradient(180deg,#8E2DE2,#FF0080);--m:soft-light"></span><span class="name">Magenta Dusk</span></button>
+            <button class="card" data-lut="doc-cool" data-name="Cool Documentary"><span class="scene lut" style="--f:saturate(.85) contrast(1.1);--o:linear-gradient(135deg,#5E8CA8,#27384A);--m:soft-light"></span><span class="name">Cool Documentary</span></button>
+            <button class="card" data-lut="day-for-night" data-name="Day for Night"><span class="scene lut" style="--f:brightness(.6) saturate(.8) contrast(1.2);--o:linear-gradient(180deg,#0B2A6B,#000);--m:multiply"></span><span class="name">Day for Night</span></button>
+          </div></div>
+          <div class="lib-group"><button class="btn btn-block" data-lut="none"><svg class="icon"><use href="#i-x"/></svg>Remover LUT</button></div>
+        </section>
+
+        <!-- VELOCITY -->
+        <section class="lib-pane" data-left-panel="velocity" hidden>
+          <p class="hint lib-note">Presets de curva de velocidade para o clipe selecionado. Depois ajuste os pontos no gráfico em <b>Editar → Velocidade</b>.</p>
+          <div class="lib-group"><div class="lib-grid lib-grid-wide">
+            <button class="card" data-velocity="montage" data-name="Montage"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 8C12 8 16 24 30 24C44 24 48 8 58 8"/></svg><span class="name">Montage<small>rápido · lento · rápido</small></span></button>
+            <button class="card" data-velocity="hero" data-name="Hero"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 12H16C22 12 24 26 30 26C36 26 38 12 44 12H58"/></svg><span class="name">Hero<small>câmera lenta no impacto</small></span></button>
+            <button class="card" data-velocity="bullet" data-name="Bullet"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 26H22C30 26 32 4 40 4H58"/></svg><span class="name">Bullet<small>arrasta e dispara</small></span></button>
+            <button class="card" data-velocity="jump-cut" data-name="Jump Cut"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 20H14V8H26V22H38V6H58"/></svg><span class="name">Jump Cut<small>saltos de ritmo</small></span></button>
+            <button class="card" data-velocity="flash-in" data-name="Flash In"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 3C14 4 20 18 34 18H58"/></svg><span class="name">Flash In<small>entra voando</small></span></button>
+            <button class="card" data-velocity="flash-out" data-name="Flash Out"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 18H26C40 18 46 4 58 3"/></svg><span class="name">Flash Out<small>sai acelerando</small></span></button>
+            <button class="card" data-velocity="smooth-slowmo" data-name="Smooth Slow-Mo"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 14C10 22 20 24 30 24C40 24 50 22 58 20"/></svg><span class="name">Smooth Slow-Mo<small>câmera lenta suave</small></span></button>
+            <button class="card" data-velocity="beat-drop" data-name="Beat Drop"><svg class="vel" viewBox="0 0 60 30" preserveAspectRatio="none"><path class="grid" d="M0 15H60M30 0V30"/><path d="M2 20H22C26 20 28 3 32 3L34 26C40 26 50 20 58 20"/></svg><span class="name">Beat Drop<small>pico na batida</small></span></button>
+          </div></div>
+          <div class="lib-group"><button class="btn btn-block" data-velocity="none"><svg class="icon"><use href="#i-x"/></svg>Voltar para 1x</button></div>
+        </section>
+
+        <!-- AJUSTE -->
+        <section class="lib-pane" data-left-panel="adjust" hidden>
+          <div class="lib-group">
+            <button class="btn btn-primary btn-block btn-lg" id="btn-add-adjustment"><svg class="icon"><use href="#i-layers"/></svg>Adicionar camada de ajuste</button>
+            <p class="hint" style="margin-top:10px">Uma <b>camada de ajuste</b> aplica cor, LUT e efeitos em <b>tudo que está abaixo dela</b> na timeline — ideal para dar o CC final do edit de uma vez só.</p>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <div class="resizer resizer-v" data-resize="left" role="separator" aria-orientation="vertical"></div>
+
+    <!-- Player -->
+    <section class="stage-area" id="stage-area" aria-label="Player">
+      <div class="stage-toolbar">
+        <span class="badge" id="stage-aspect">9:16</span>
+        <span class="mono stage-res" id="stage-res">1080 × 1920</span>
+        <span class="spacer"></span>
+        <button class="btn-icon" id="g-grid" data-guide="grid" aria-pressed="false" data-tip="Grade (terços)"><svg class="icon"><use href="#i-grid"/></svg></button>
+        <button class="btn-icon" id="g-safe" data-guide="safe" aria-pressed="false" data-tip="Área segura"><svg class="icon"><use href="#i-frame"/></svg></button>
+        <button class="btn-icon active" id="g-center" data-guide="center" aria-pressed="true" data-tip="Guias de centro"><svg class="icon"><use href="#i-crosshair"/></svg></button>
+        <span class="mono fps-meter hide-sm" id="fps-meter">— FPS</span>
+      </div>
+      <div class="stage-viewport" id="stage-viewport">
+        <div class="stage" id="stage">
+          <canvas id="gl-canvas" aria-label="Pré-visualização"></canvas>
+          <div class="text-layer" id="text-layer"></div>
+          <div class="guides" id="guides">
+            <i class="guide guide-v" id="guide-v"></i><i class="guide guide-h" id="guide-h"></i>
+            <i class="grid-third"></i><i class="safe-area"></i>
+          </div>
+          <div class="tf-box" id="tf-box" hidden>
+            <i class="hd" data-h="nw"></i><i class="hd" data-h="n"></i><i class="hd" data-h="ne"></i>
+            <i class="hd" data-h="e"></i><i class="hd" data-h="se"></i><i class="hd" data-h="s"></i>
+            <i class="hd" data-h="sw"></i><i class="hd" data-h="w"></i>
+            <i class="rot-line"></i><i class="rot" data-h="rot"></i>
+          </div>
+        </div>
+        <div class="stage-empty" id="stage-empty">
+          <svg class="icon"><use href="#i-film"/></svg>
+          <h3>Comece importando um vídeo</h3>
+          <p>Seu projeto está pronto. Adicione os clipes do jogo e a música.</p>
+          <button class="btn btn-primary" id="btn-import-empty"><svg class="icon"><use href="#i-plus"/></svg>Importar mídia</button>
+        </div>
+      </div>
+
+      <div class="transport" id="transport">
+        <div class="tc-block"><span class="mono tc" id="tc-current">00:00:00:00</span><span class="mono tc tc-total" id="tc-total">/ 00:00:00:00</span></div>
+        <div class="tp-buttons">
+          <button class="btn-icon" id="t-start" data-tip="Início (Home)" aria-label="Ir ao início"><svg class="icon"><use href="#i-skip-back"/></svg></button>
+          <button class="btn-icon" id="t-prev" data-tip="Quadro anterior (←)" aria-label="Quadro anterior"><svg class="icon"><use href="#i-chev-left"/></svg></button>
+          <button class="btn-play" id="t-play" data-tip="Play / Pause (Espaço)" aria-label="Reproduzir"><svg class="icon icon-lg" id="t-play-icon"><use href="#i-play"/></svg></button>
+          <button class="btn-icon" id="t-next" data-tip="Próximo quadro (→)" aria-label="Próximo quadro"><svg class="icon"><use href="#i-chev-right"/></svg></button>
+          <button class="btn-icon" id="t-end" data-tip="Fim (End)" aria-label="Ir ao fim"><svg class="icon"><use href="#i-skip-fwd"/></svg></button>
+        </div>
+        <div class="tp-right">
+          <button class="btn-icon" id="t-loop" aria-pressed="false" data-tip="Repetir"><svg class="icon"><use href="#i-repeat"/></svg></button>
+          <div class="master hide-sm"><svg class="icon icon-sm"><use href="#i-volume"/></svg><input type="range" class="slider" id="master-volume" min="0" max="100" value="100" aria-label="Volume geral"><span class="meter"><i id="meter-l"></i><i id="meter-r"></i></span></div>
+          <button class="btn-icon" id="t-full" data-tip="Tela cheia (F)" aria-label="Tela cheia"><svg class="icon"><use href="#i-maximize"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="resizer resizer-v" data-resize="right" role="separator" aria-orientation="vertical"></div>
+
+    <!-- Inspetor -->
+    <aside class="panel panel-right" id="panel-right" aria-label="Propriedades">
+      <div class="sheet-grab" data-sheet-close></div>
+      <div class="insp-head">
+        <span class="insp-icon" id="insp-icon"><svg class="icon"><use href="#i-sliders"/></svg></span>
+        <div class="insp-title"><h2 id="insp-title">Projeto</h2><small id="insp-sub">Nada selecionado</small></div>
+        <button class="btn-icon sheet-close" data-sheet-close aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="insp-tabs" id="insp-tabs" role="tablist">
+        <button data-insp-tab="project" data-for="none" class="active">Projeto</button>
+        <button data-insp-tab="transform" data-for="video text">Transformar</button>
+        <button data-insp-tab="text" data-for="text">Texto</button>
+        <button data-insp-tab="speed" data-for="video audio">Velocidade</button>
+        <button data-insp-tab="color" data-for="video adjustment">Cor</button>
+        <button data-insp-tab="fx" data-for="video text adjustment">Efeitos</button>
+        <button data-insp-tab="audio" data-for="video audio">Áudio</button>
+      </div>
+
+      <div class="panel-body insp-body">
+
+        <!-- PROJETO -->
+        <section class="insp-pane" data-insp-pane="project">
+          <details class="sect" open><summary>Projeto<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <label class="field"><span>Proporção</span><select class="select" data-setting="aspect"><option value="9:16">9:16 · Reels / TikTok / Shorts</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Quadrado</option><option value="4:5">4:5 · Feed</option><option value="21:9">21:9 · Cinema</option></select></label>
+            <label class="field"><span>Quadros/seg.</span><select class="select" data-setting="fps"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select></label>
+            <label class="field"><span>Fundo</span><input type="color" data-setting="background" value="#000000"></label>
+            <div class="field"><span>Duração</span><span class="mono" id="proj-duration">00:00:00:00</span></div>
+          </div></details>
+          <div class="empty"><svg class="icon"><use href="#i-pointer"/></svg><p>Selecione um clipe na timeline para ver <b>transformação, velocidade, cor, efeitos e áudio</b>.</p></div>
+        </section>
+
+        <!-- TRANSFORMAR -->
+        <section class="insp-pane" data-insp-pane="transform" hidden>
+          <details class="sect" open><summary>Transformar<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="ctl" data-path="transform.x" data-label="Posição X" data-min="-100" data-max="100" data-step="0.1" data-default="0" data-unit="%" data-kf></div>
+            <div class="ctl" data-path="transform.y" data-label="Posição Y" data-min="-100" data-max="100" data-step="0.1" data-default="0" data-unit="%" data-kf></div>
+            <div class="ctl" data-path="transform.scale" data-label="Escala" data-min="1" data-max="500" data-step="1" data-default="100" data-unit="%" data-kf></div>
+            <div class="ctl" data-path="transform.rotation" data-label="Rotação" data-min="-360" data-max="360" data-step="0.5" data-default="0" data-unit="°" data-kf></div>
+            <div class="ctl" data-path="transform.opacity" data-label="Opacidade" data-min="0" data-max="100" data-step="1" data-default="100" data-unit="%" data-kf></div>
+            <label class="field"><span>Ajuste</span><select class="select" data-path="transform.fit"><option value="fit">Ajustar (caber)</option><option value="fill">Preencher (cortar)</option><option value="stretch">Esticar</option></select></label>
+            <label class="field"><span>Mesclagem</span><select class="select" data-path="transform.blend"><option value="normal">Normal</option><option value="add">Add</option><option value="screen">Screen</option><option value="multiply">Multiply</option><option value="overlay">Overlay</option><option value="soft-light">Soft Light</option><option value="lighten">Lighten</option><option value="darken">Darken</option><option value="difference">Difference</option></select></label>
+            <div class="sect-actions"><button class="btn" data-toggle-path="transform.flipH"><svg class="icon"><use href="#i-flip"/></svg>Espelhar H</button><button class="btn" data-toggle-path="transform.flipV"><svg class="icon" style="transform:rotate(90deg)"><use href="#i-flip"/></svg>Espelhar V</button></div>
+          </div></details>
+          <details class="sect"><summary>Keyframe selecionado<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <label class="field"><span>Interpolação</span><select class="select" id="kf-ease" disabled><option value="linear">Linear</option><option value="ease-in">Ease In</option><option value="ease-out">Ease Out</option><option value="ease-in-out">Ease In-Out</option><option value="bounce">Bounce</option><option value="elastic">Elastic</option><option value="bezier">Curva Bézier</option></select></label>
+            <div class="bezier-editor" id="bezier-editor"><canvas id="bezier-canvas" width="240" height="180"></canvas></div>
+            <div class="bezier-nums" id="bezier-nums"><input class="num" id="bz-x1" type="number" step="0.01" min="0" max="1" value="0.25" aria-label="x1"><input class="num" id="bz-y1" type="number" step="0.01" value="0.1" aria-label="y1"><input class="num" id="bz-x2" type="number" step="0.01" min="0" max="1" value="0.25" aria-label="x2"><input class="num" id="bz-y2" type="number" step="0.01" value="1" aria-label="y2"></div>
+            <p class="hint">Clique no diamante ◆ ao lado de uma propriedade para criar um keyframe no ponto atual da timeline.</p>
+          </div></details>
+        </section>
+
+        <!-- TEXTO -->
+        <section class="insp-pane" data-insp-pane="text" hidden>
+          <details class="sect" open><summary>Conteúdo<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <textarea class="textarea" data-path="text.content" rows="2" placeholder="Digite o texto" spellcheck="false"></textarea>
+            <label class="field"><span>Fonte</span><select class="select" data-path="text.font">
+              <option>Montserrat</option><option>Bebas Neue</option><option>Anton</option><option>Poppins</option><option>Cinzel</option><option>Orbitron</option><option>Oswald</option><option>Playfair Display</option><option>Bangers</option><option>Inter</option><option>Archivo Black</option><option>Raleway</option><option>Rubik</option><option>Teko</option><option>Russo One</option><option>Permanent Marker</option><option>Righteous</option><option>Staatliches</option><option>Bungee</option><option>Lobster</option><option>Pacifico</option><option>League Spartan</option><option value="custom">Minha fonte (.ttf/.otf)</option>
+            </select></label>
+            <div class="sect-actions"><button class="btn" data-import="font"><svg class="icon"><use href="#i-upload"/></svg>Enviar fonte .ttf / .otf</button></div>
+            <div class="ctl" data-path="text.size" data-label="Tamanho" data-min="8" data-max="400" data-step="1" data-default="96" data-unit="px"></div>
+            <label class="field"><span>Peso</span><select class="select" data-path="text.weight" data-number><option value="400">Regular 400</option><option value="500">Medium 500</option><option value="600">Semibold 600</option><option value="700">Bold 700</option><option value="800">ExtraBold 800</option><option value="900">Black 900</option></select></label>
+            <div class="ctl" data-path="text.letterSpacing" data-label="Espaçamento" data-min="-10" data-max="100" data-step="0.5" data-default="0" data-unit="px"></div>
+            <div class="ctl" data-path="text.lineHeight" data-label="Altura linha" data-min="0.6" data-max="3" data-step="0.05" data-default="1.1" data-unit="×"></div>
+            <div class="field"><span>Alinhamento</span><div class="seg" data-path="text.align"><button data-value="left">Esq.</button><button data-value="center">Centro</button><button data-value="right">Dir.</button></div></div>
+            <div class="field"><span>Caixa</span><div class="seg" data-path="text.case"><button data-value="none">Aa</button><button data-value="upper">AA</button><button data-value="lower">aa</button></div></div>
+          </div></details>
+
+          <details class="sect" open><summary>Preenchimento<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="seg" data-path="text.fill.type"><button data-value="solid">Sólido</button><button data-value="linear">Linear</button><button data-value="radial">Radial</button><button data-value="texture">Textura</button></div>
+            <div class="field"><span>Cores</span><div class="color-row"><input type="color" data-path="text.fill.c1" value="#ffffff" aria-label="Cor 1"><input type="color" data-path="text.fill.c2" value="#ffd400" aria-label="Cor 2"><input type="color" data-path="text.fill.c3" value="#ff3d00" aria-label="Cor 3"></div></div>
+            <label class="switch-row"><span>Usar 3ª cor no gradiente</span><input type="checkbox" class="switch" data-path="text.fill.use3"></label>
+            <div class="ctl no-kf" data-path="text.fill.angle" data-label="Ângulo" data-min="0" data-max="360" data-step="1" data-default="90" data-unit="°"></div>
+            <div class="sect-actions"><button class="btn" data-import="texture"><svg class="icon"><use href="#i-image"/></svg>Enviar textura</button></div>
+          </div></details>
+
+          <details class="sect"><summary>Contorno (Stroke)<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="ctl no-kf" data-path="text.stroke.width" data-label="Espessura 1" data-min="0" data-max="40" data-step="0.5" data-default="0" data-unit="px"></div>
+            <label class="field"><span>Cor 1</span><input type="color" data-path="text.stroke.color" value="#000000"></label>
+            <div class="ctl no-kf" data-path="text.stroke.opacity" data-label="Opacid. 1" data-min="0" data-max="100" data-step="1" data-default="100" data-unit="%"></div>
+            <hr class="divider">
+            <div class="ctl no-kf" data-path="text.stroke2.width" data-label="Espessura 2" data-min="0" data-max="60" data-step="0.5" data-default="0" data-unit="px"></div>
+            <label class="field"><span>Cor 2</span><input type="color" data-path="text.stroke2.color" value="#000000"></label>
+            <div class="ctl no-kf" data-path="text.stroke2.opacity" data-label="Opacid. 2" data-min="0" data-max="100" data-step="1" data-default="100" data-unit="%"></div>
+          </div></details>
+
+          <details class="sect"><summary>Sombra &amp; Brilho<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <label class="field"><span>Cor sombra</span><input type="color" data-path="text.shadow.color" value="#000000"></label>
+            <div class="ctl no-kf" data-path="text.shadow.blur" data-label="Desfoque" data-min="0" data-max="80" data-step="1" data-default="0" data-unit="px"></div>
+            <div class="ctl no-kf" data-path="text.shadow.distance" data-label="Distância" data-min="0" data-max="80" data-step="1" data-default="0" data-unit="px"></div>
+            <div class="ctl no-kf" data-path="text.shadow.angle" data-label="Ângulo" data-min="0" data-max="360" data-step="1" data-default="45" data-unit="°"></div>
+            <div class="ctl no-kf" data-path="text.shadow.opacity" data-label="Opacidade" data-min="0" data-max="100" data-step="1" data-default="0" data-unit="%"></div>
+            <hr class="divider">
+            <label class="field"><span>Cor brilho</span><input type="color" data-path="text.glow.color" value="#00e5ff"></label>
+            <div class="ctl no-kf" data-path="text.glow.blur" data-label="Brilho" data-min="0" data-max="120" data-step="1" data-default="0" data-unit="px"></div>
+            <div class="ctl no-kf" data-path="text.glow.opacity" data-label="Intensidade" data-min="0" data-max="100" data-step="1" data-default="0" data-unit="%"></div>
+          </div></details>
+
+          <details class="sect"><summary>Caixa de fundo<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <label class="switch-row"><span>Ativar fundo (pill)</span><input type="checkbox" class="switch" data-path="text.bg.on"></label>
+            <label class="field"><span>Cor</span><input type="color" data-path="text.bg.color" value="#000000"></label>
+            <div class="ctl no-kf" data-path="text.bg.opacity" data-label="Opacidade" data-min="0" data-max="100" data-step="1" data-default="60" data-unit="%"></div>
+            <div class="ctl no-kf" data-path="text.bg.padX" data-label="Padding H" data-min="0" data-max="200" data-step="1" data-default="24" data-unit="px"></div>
+            <div class="ctl no-kf" data-path="text.bg.padY" data-label="Padding V" data-min="0" data-max="200" data-step="1" data-default="12" data-unit="px"></div>
+            <div class="ctl no-kf" data-path="text.bg.radius" data-label="Arredondar" data-min="0" data-max="200" data-step="1" data-default="16" data-unit="px"></div>
+          </div></details>
+
+          <details class="sect"><summary>Animação<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <label class="field"><span>Entrada</span><select class="select" data-path="text.anim.in"><option value="none">Nenhuma</option><option value="typewriter">Typewriter</option><option value="pop">Pop / Bounce</option><option value="slide-up">Slide Up (máscara)</option><option value="fade-blur">Fade Blur</option><option value="zoom-slam">Zoom Slam</option><option value="wave">Wave por letra</option><option value="glitch-in">Glitch In</option></select></label>
+            <div class="ctl no-kf" data-path="text.anim.inDur" data-label="Duração entrada" data-min="0.05" data-max="3" data-step="0.05" data-default="0.4" data-unit="s"></div>
+            <label class="field"><span>Loop</span><select class="select" data-path="text.anim.loop"><option value="none">Nenhum</option><option value="float">Flutuar</option><option value="pulse">Pulsar na batida</option><option value="shake">Tremor sutil</option><option value="shine">Brilho correndo</option></select></label>
+            <label class="field"><span>Saída</span><select class="select" data-path="text.anim.out"><option value="none">Nenhuma</option><option value="fade-out">Fade Out</option><option value="zoom-out">Zoom Out</option><option value="slide-down">Slide Down</option><option value="blur-out">Blur Out</option></select></label>
+            <div class="ctl no-kf" data-path="text.anim.outDur" data-label="Duração saída" data-min="0.05" data-max="3" data-step="0.05" data-default="0.4" data-unit="s"></div>
+          </div></details>
+        </section>
+
+        <!-- VELOCIDADE -->
+        <section class="insp-pane" data-insp-pane="speed" hidden>
+          <details class="sect" open><summary>Velocidade<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="seg" data-path="speed.mode"><button data-value="constant">Constante</button><button data-value="curve">Curva (Velocity)</button></div>
+            <div class="ctl no-kf" data-path="speed.value" data-label="Velocidade" data-min="0.1" data-max="16" data-step="0.05" data-default="1" data-unit="×"></div>
+            <label class="switch-row"><span>Preservar tom do áudio</span><input type="checkbox" class="switch" data-path="speed.preservePitch"></label>
+            <label class="switch-row"><span>Reproduzir ao contrário</span><input type="checkbox" class="switch" data-path="reverse"></label>
+            <div class="field"><span>Duração final</span><span class="mono" data-readout="clip-duration">—</span></div>
+          </div></details>
+          <details class="sect" open><summary>Gráfico de velocidade<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="speed-graph" id="speed-graph"><canvas id="speed-canvas" width="320" height="170"></canvas><span class="axis axis-y">16×</span><span class="axis axis-y2">1×</span><span class="axis axis-y3">0.1×</span></div>
+            <div class="ctl no-kf" data-path="speed.smooth" data-label="Suavizar" data-min="0" data-max="100" data-step="1" data-default="0" data-unit="%"></div>
+            <div class="chips" id="speed-presets">
+              <button class="chip" data-velocity="montage">Montage</button><button class="chip" data-velocity="hero">Hero</button><button class="chip" data-velocity="bullet">Bullet</button><button class="chip" data-velocity="jump-cut">Jump Cut</button><button class="chip" data-velocity="flash-in">Flash In</button><button class="chip" data-velocity="flash-out">Flash Out</button><button class="chip" data-velocity="smooth-slowmo">Slow-Mo</button><button class="chip" data-velocity="beat-drop">Beat Drop</button>
+            </div>
+            <p class="hint">Arraste os pontos para criar a rampa de velocidade. Toque duas vezes para adicionar um ponto.</p>
+          </div></details>
+        </section>
+
+        <!-- COR -->
+        <section class="insp-pane" data-insp-pane="color" hidden>
+          <details class="sect" open><summary>Básico<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="ctl" data-path="color.exposure" data-label="Exposição" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.contrast" data-label="Contraste" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.highlights" data-label="Realces" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.shadows" data-label="Sombras" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.whites" data-label="Brancos" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.blacks" data-label="Pretos" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.saturation" data-label="Saturação" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.vibrance" data-label="Vibração" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.temperature" data-label="Temperatura" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.tint" data-label="Matiz (Tint)" data-min="-100" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.sharpen" data-label="Nitidez" data-min="0" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl" data-path="color.fade" data-label="Fade" data-min="0" data-max="100" data-step="1" data-default="0" data-kf></div>
+          </div></details>
+          <details class="sect" open><summary>Rodas de cor<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="wheel-set">
+              <div class="wheel-box"><div class="wheel" data-wheel="lift"><i class="puck"></i></div><input type="range" class="slider" data-wheel-luma="lift" min="-100" max="100" value="0" aria-label="Luma Lift"><span>Lift · Sombras</span></div>
+              <div class="wheel-box"><div class="wheel" data-wheel="gamma"><i class="puck"></i></div><input type="range" class="slider" data-wheel-luma="gamma" min="-100" max="100" value="0" aria-label="Luma Gamma"><span>Gamma · Médios</span></div>
+              <div class="wheel-box"><div class="wheel" data-wheel="gain"><i class="puck"></i></div><input type="range" class="slider" data-wheel-luma="gain" min="-100" max="100" value="0" aria-label="Luma Gain"><span>Gain · Realces</span></div>
+            </div>
+            <p class="hint">Duplo toque na roda para resetar.</p>
+          </div></details>
+          <details class="sect"><summary>Vinheta &amp; Grão<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="ctl" data-path="color.vignette.amount" data-label="Vinheta" data-min="0" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl no-kf" data-path="color.vignette.size" data-label="Tamanho" data-min="0" data-max="100" data-step="1" data-default="50"></div>
+            <div class="ctl no-kf" data-path="color.vignette.softness" data-label="Suavidade" data-min="0" data-max="100" data-step="1" data-default="50"></div>
+            <div class="ctl no-kf" data-path="color.vignette.roundness" data-label="Arredondar" data-min="-100" data-max="100" data-step="1" data-default="0"></div>
+            <hr class="divider">
+            <div class="ctl" data-path="color.grain.amount" data-label="Grão" data-min="0" data-max="100" data-step="1" data-default="0" data-kf></div>
+            <div class="ctl no-kf" data-path="color.grain.size" data-label="Tamanho" data-min="0" data-max="100" data-step="1" data-default="30"></div>
+            <div class="field"><span>Película</span><div class="seg" data-path="color.grain.type"><button data-value="35mm">35 mm</button><button data-value="16mm">16 mm</button></div></div>
+          </div></details>
+          <details class="sect"><summary>LUT<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="field"><span>Aplicada</span><span id="lut-name" class="lut-name">Nenhuma</span></div>
+            <div class="ctl" data-path="color.lut.intensity" data-label="Intensidade" data-min="0" data-max="100" data-step="1" data-default="100" data-unit="%" data-kf></div>
+            <div class="sect-actions"><button class="btn" data-import="cube"><svg class="icon"><use href="#i-upload"/></svg>Importar .cube</button><button class="btn btn-danger" data-lut="none"><svg class="icon"><use href="#i-x"/></svg>Remover</button></div>
+          </div></details>
+        </section>
+
+        <!-- EFEITOS (pilha) -->
+        <section class="insp-pane" data-insp-pane="fx" hidden>
+          <details class="sect" open><summary>Pilha de efeitos<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div id="fx-stack" class="fx-stack"></div>
+            <div class="empty" id="fx-empty"><svg class="icon"><use href="#i-sparkles"/></svg><p><b>Nenhum efeito aplicado.</b><br>Abra a aba <b>Efeitos</b> e toque em um para empilhar aqui.</p></div>
+            <button class="btn btn-block" data-left-tab-open="effects"><svg class="icon"><use href="#i-plus"/></svg>Adicionar efeito</button>
+          </div></details>
+        </section>
+
+        <!-- ÁUDIO -->
+        <section class="insp-pane" data-insp-pane="audio" hidden>
+          <details class="sect" open><summary>Volume<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="ctl" data-path="audio.volume" data-label="Volume" data-min="0" data-max="200" data-step="1" data-default="100" data-unit="%" data-kf></div>
+            <div class="ctl no-kf" data-path="audio.fadeIn" data-label="Fade In" data-min="0" data-max="10" data-step="0.1" data-default="0" data-unit="s"></div>
+            <div class="ctl no-kf" data-path="audio.fadeOut" data-label="Fade Out" data-min="0" data-max="10" data-step="0.1" data-default="0" data-unit="s"></div>
+            <div class="ctl no-kf" data-path="audio.pitch" data-label="Tom (pitch)" data-min="-12" data-max="12" data-step="1" data-default="0" data-unit="st"></div>
+            <label class="switch-row"><span>Mudo</span><input type="checkbox" class="switch" data-path="audio.muted"></label>
+          </div></details>
+          <details class="sect" open><summary>Equalizador (3 bandas)<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <div class="ctl no-kf" data-path="audio.eq.low" data-label="Graves" data-min="-12" data-max="12" data-step="0.5" data-default="0" data-unit="dB"></div>
+            <div class="ctl no-kf" data-path="audio.eq.mid" data-label="Médios" data-min="-12" data-max="12" data-step="0.5" data-default="0" data-unit="dB"></div>
+            <div class="ctl no-kf" data-path="audio.eq.high" data-label="Agudos" data-min="-12" data-max="12" data-step="0.5" data-default="0" data-unit="dB"></div>
+          </div></details>
+          <details class="sect"><summary>Voz · YouTube<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <label class="switch-row"><span>Compressor vocal</span><input type="checkbox" class="switch" data-path="audio.compressor.on"></label>
+            <div class="ctl no-kf" data-path="audio.compressor.threshold" data-label="Limiar" data-min="-60" data-max="0" data-step="1" data-default="-24" data-unit="dB"></div>
+            <div class="ctl no-kf" data-path="audio.compressor.ratio" data-label="Razão" data-min="1" data-max="20" data-step="0.5" data-default="4" data-unit=":1"></div>
+            <label class="switch-row"><span>Redução de ruído</span><input type="checkbox" class="switch" data-path="audio.noise.on"></label>
+            <div class="ctl no-kf" data-path="audio.noise.amount" data-label="Quantidade" data-min="0" data-max="100" data-step="1" data-default="50" data-unit="%"></div>
+          </div></details>
+          <details class="sect" open><summary>Beat Sync<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
+            <button class="btn btn-primary btn-block" id="btn-detect-beats"><svg class="icon"><use href="#i-activity"/></svg>Detectar batidas (Auto Beat)</button>
+            <div class="ctl no-kf" data-path="beatSensitivity" data-label="Sensibilidade" data-min="0" data-max="100" data-step="1" data-default="50" data-unit="%" data-local></div>
+            <div class="field"><span>BPM</span><span class="mono" id="bpm-readout">—</span></div>
+            <button class="btn btn-block btn-ghost" id="btn-clear-beats">Limpar marcadores de batida</button>
+          </div></details>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <div class="resizer resizer-h" data-resize="timeline" role="separator" aria-orientation="horizontal"></div>
+
+  <!-- =================================================================
+       TIMELINE MULTI-TRACK
+       ================================================================= -->
+  <section class="timeline" id="timeline" aria-label="Timeline">
+    <div class="tl-toolbar" id="tl-toolbar">
+      <div class="tl-group">
+        <button class="btn-icon active" id="tool-select" data-tool="select" aria-pressed="true" data-tip="Seleção (V)" data-tip-up><svg class="icon"><use href="#i-pointer"/></svg></button>
+        <button class="btn-icon" id="tool-razor" data-tool="razor" aria-pressed="false" data-tip="Navalha (C)" data-tip-up><svg class="icon"><use href="#i-scissors"/></svg></button>
+      </div>
+      <div class="tl-group">
+        <button class="btn-icon" data-tl="split" data-tip="Dividir no playhead (S)" data-tip-up><svg class="icon"><use href="#i-scissors"/></svg><span class="mini">S</span></button>
+        <button class="btn-icon" data-tl="trim-left" data-tip="Excluir à esquerda (Q)" data-tip-up><svg class="icon"><use href="#i-trim-l"/></svg></button>
+        <button class="btn-icon" data-tl="trim-right" data-tip="Excluir à direita (W)" data-tip-up><svg class="icon"><use href="#i-trim-r"/></svg></button>
+        <button class="btn-icon" data-tl="duplicate" data-tip="Duplicar (Ctrl+D)" data-tip-up><svg class="icon"><use href="#i-copy"/></svg></button>
+        <button class="btn-icon" data-tl="delete" data-tip="Excluir (Del)" data-tip-up><svg class="icon"><use href="#i-trash"/></svg></button>
+      </div>
+      <div class="tl-group">
+        <button class="btn-icon" data-tl="freeze" data-tip="Congelar frame" data-tip-up><svg class="icon"><use href="#i-snow"/></svg></button>
+        <button class="btn-icon" data-tl="reverse" data-tip="Inverter clipe" data-tip-up><svg class="icon"><use href="#i-rewind"/></svg></button>
+        <button class="btn-icon" data-tl="detach" data-tip="Desvincular áudio" data-tip-up><svg class="icon"><use href="#i-unlink"/></svg></button>
+      </div>
+      <div class="tl-group">
+        <button class="btn-icon" data-tl="marker" data-tip="Marcador (M)" data-tip-up><svg class="icon"><use href="#i-flag"/></svg></button>
+        <button class="btn-icon" data-tl="beats" data-tip="Detectar batidas" data-tip-up><svg class="icon"><use href="#i-activity"/></svg></button>
+        <button class="btn-icon active" id="btn-snap" aria-pressed="true" data-tip="Ímã (N)" data-tip-up><svg class="icon"><use href="#i-magnet"/></svg></button>
+      </div>
+      <span class="spacer"></span>
+      <div class="tl-group tl-zoom">
+        <button class="btn-icon" id="zoom-out" aria-label="Diminuir zoom"><svg class="icon"><use href="#i-zoom-out"/></svg></button>
+        <input type="range" class="slider" id="zoom-range" min="4" max="400" step="1" value="80" aria-label="Zoom da timeline">
+        <button class="btn-icon" id="zoom-in" aria-label="Aumentar zoom"><svg class="icon"><use href="#i-zoom-in"/></svg></button>
+        <button class="btn-icon" id="zoom-fit" data-tip="Ajustar tudo" data-tip-up aria-label="Ajustar zoom"><svg class="icon"><use href="#i-maximize"/></svg></button>
+      </div>
+    </div>
+
+    <div class="tl-scroll" id="tl-scroll">
+      <div class="tl-canvas" id="tl-canvas">
+
+        <div class="tl-row tl-row-ruler">
+          <div class="th th-corner"><span class="mono" id="tl-timecode">00:00:00:00</span></div>
+          <div class="tl-ruler" id="tl-ruler"><canvas id="tl-ruler-canvas"></canvas><div class="markers" id="tl-markers"></div></div>
+        </div>
+
+        <div class="tl-row" data-track="t2" data-type="text"><div class="th"><span class="th-badge">T2</span><span class="th-name">Texto 2</span><div class="th-actions"><button class="th-btn" data-track-flag="hidden" aria-label="Ocultar"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="t2"></div></div>
+        <div class="tl-row" data-track="t1" data-type="text"><div class="th"><span class="th-badge">T1</span><span class="th-name">Texto 1</span><div class="th-actions"><button class="th-btn" data-track-flag="hidden" aria-label="Ocultar"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="t1"></div></div>
+        <div class="tl-row" data-track="adj" data-type="adjustment"><div class="th"><span class="th-badge">ADJ</span><span class="th-name">Camada de Ajuste</span><div class="th-actions"><button class="th-btn" data-track-flag="hidden" aria-label="Ocultar"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="adj"></div></div>
+        <div class="tl-row" data-track="v3" data-type="overlay"><div class="th"><span class="th-badge">V3</span><span class="th-name">Vídeo 3</span><div class="th-actions"><button class="th-btn" data-track-flag="hidden" aria-label="Ocultar"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="v3"></div></div>
+        <div class="tl-row" data-track="v2" data-type="overlay"><div class="th"><span class="th-badge">V2</span><span class="th-name">Vídeo 2</span><div class="th-actions"><button class="th-btn" data-track-flag="hidden" aria-label="Ocultar"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="v2"></div></div>
+        <div class="tl-row" data-track="v1" data-type="video"><div class="th"><span class="th-badge">V1</span><span class="th-name">Vídeo Principal</span><div class="th-actions"><button class="th-btn" data-track-flag="hidden" aria-label="Ocultar"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="v1"><div class="lane-empty" id="tl-empty"><svg class="icon"><use href="#i-film"/></svg>Toque em uma mídia da biblioteca para colocá-la aqui</div></div></div>
+        <div class="tl-row" data-track="a1" data-type="audio"><div class="th"><span class="th-badge">A1</span><span class="th-name">Áudio 1</span><div class="th-actions"><button class="th-btn" data-track-flag="muted" aria-label="Mudo"><svg class="icon icon-sm"><use href="#i-volume-x"/></svg></button><button class="th-btn" data-track-flag="solo" aria-label="Solo"><svg class="icon icon-sm"><use href="#i-headphones"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="a1"></div></div>
+        <div class="tl-row" data-track="a2" data-type="audio"><div class="th"><span class="th-badge">A2</span><span class="th-name">Áudio 2</span><div class="th-actions"><button class="th-btn" data-track-flag="muted" aria-label="Mudo"><svg class="icon icon-sm"><use href="#i-volume-x"/></svg></button><button class="th-btn" data-track-flag="solo" aria-label="Solo"><svg class="icon icon-sm"><use href="#i-headphones"/></svg></button><button class="th-btn" data-track-flag="locked" aria-label="Bloquear"><svg class="icon icon-sm"><use href="#i-lock"/></svg></button></div></div><div class="lane" data-lane="a2"></div></div>
+
+        <div class="playhead" id="playhead"><span class="ph-head"></span></div>
+        <div class="snap-line" id="snap-line" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+</div>
+
+<!-- =====================================================================
+     MODAIS
+     ===================================================================== -->
+<div class="modal-backdrop" id="modal-export" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="exp-title">
+    <div class="modal-head"><svg class="icon"><use href="#i-download"/></svg><h2 id="exp-title">Exportar vídeo</h2><button class="btn-icon" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body export-grid">
+      <div class="export-preview">
+        <div class="export-frame" id="export-frame"><canvas id="export-preview-canvas" width="360" height="640"></canvas><div class="export-overlay" id="export-overlay" hidden><span class="mono" id="export-frame-label">Quadro 0 / 0</span></div></div>
+        <div class="export-progress" id="export-progress" hidden>
+          <div class="progress"><i id="export-bar"></i></div>
+          <div class="export-stats mono"><span id="export-pct">0%</span><span id="export-eta">—</span><span id="export-speed">—</span></div>
+        </div>
+      </div>
+      <div class="export-form" id="export-form">
+        <div class="field field-stack"><span>Resolução (lado menor)</span><div class="seg seg-lg" data-export="resolution" data-number><button data-value="720">720p HD</button><button data-value="1080">1080p Full HD</button><button data-value="1440">2K</button><button data-value="2160">4K</button></div></div>
+        <div class="field field-stack"><span>Proporção</span><div class="seg seg-lg" data-setting="aspect"><button data-value="9:16">9:16</button><button data-value="16:9">16:9</button><button data-value="1:1">1:1</button><button data-value="4:5">4:5</button><button data-value="21:9">21:9</button></div></div>
+        <div class="field field-stack"><span>Taxa de quadros</span><div class="seg seg-lg" data-export="fps" data-number><button data-value="24">24</button><button data-value="30">30</button><button data-value="60">60</button><button data-value="120">120</button></div></div>
+        <label class="switch-row"><span>Interpolação de quadros (frame blending)</span><input type="checkbox" class="switch" data-export-check="frameBlend"></label>
+        <div class="field field-stack"><span>Qualidade (bitrate)</span><div class="seg seg-lg" data-export="bitrate" data-number><button data-value="8">Baixo<br><small>8 Mbps</small></button><button data-value="25">Recomendado<br><small>25 Mbps</small></button><button data-value="50">Alto<br><small>50 Mbps</small></button><button data-value="100">Ultra Edit<br><small>100 Mbps</small></button></div></div>
+        <div class="field field-stack"><span>Formato</span><div class="seg seg-lg" data-export="format"><button data-value="mp4">MP4 · H.264</button><button data-value="webm">WebM · VP9</button></div></div>
+        <label class="switch-row"><span>Incluir áudio</span><input type="checkbox" class="switch" data-export-check="audio"></label>
+        <div class="export-summary">
+          <div><small>Dimensões</small><b class="mono" id="exp-dims">1080 × 1920</b></div>
+          <div><small>Duração</small><b class="mono" id="exp-dur">00:00:00:00</b></div>
+          <div><small>Tamanho estimado</small><b class="mono" id="exp-size">—</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close-modal id="exp-cancel">Cancelar</button><button class="btn btn-primary btn-lg" id="exp-start"><svg class="icon"><use href="#i-download"/></svg>Exportar agora</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-projects" hidden>
+  <div class="modal modal-sm glass" role="dialog" aria-modal="true" aria-labelledby="prj-title">
+    <div class="modal-head"><svg class="icon"><use href="#i-folder"/></svg><h2 id="prj-title">Meus projetos</h2><button class="btn-icon" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body"><div class="project-list" id="project-list"></div></div>
+    <div class="modal-foot"><button class="btn btn-primary" data-action="project:new"><svg class="icon"><use href="#i-plus"/></svg>Novo projeto</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-shortcuts" hidden>
+  <div class="modal modal-sm glass" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <div class="modal-head"><svg class="icon"><use href="#i-keyboard"/></svg><h2 id="sc-title">Atalhos de teclado</h2><button class="btn-icon" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <dl class="shortcuts">
+        <dt><kbd>Espaço</kbd></dt><dd>Play / Pause</dd>
+        <dt><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></dt><dd>Voltar / Parar / Avançar (shuttle)</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Quadro anterior / próximo</dd>
+        <dt><kbd>V</kbd></dt><dd>Ferramenta de seleção</dd>
+        <dt><kbd>C</kbd></dt><dd>Ferramenta navalha</dd>
+        <dt><kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>B</kbd></dt><dd>Dividir no playhead</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>D</kbd></dt><dd>Duplicar</dd>
+        <dt><kbd>Del</kbd></dt><dd>Excluir</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd>Desfazer</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Y</kbd></dt><dd>Refazer</dd>
+        <dt><kbd>M</kbd></dt><dd>Adicionar marcador</dd>
+        <dt><kbd>N</kbd></dt><dd>Ímã (snapping)</dd>
+        <dt><kbd>?</kbd></dt><dd>Abrir esta janela</dd>
+      </dl>
+      <p class="hint" style="margin-top:12px">Ativos agora: <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>V</kbd>, <kbd>C</kbd>, <kbd>N</kbd>, <kbd>?</kbd>. Os demais entram junto com a timeline interativa (Entrega 4).</p>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Inputs de arquivo (ocultos) -->
+<input type="file" id="file-media" accept="video/*,audio/*,image/*,.mp4,.mov,.m4v,.webm,.mkv,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
+<input type="file" id="file-audio" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
+<input type="file" id="file-cube" accept=".cube" hidden>
+<input type="file" id="file-font" accept=".ttf,.otf,.woff,.woff2" hidden>
+<input type="file" id="file-texture" accept="image/*" hidden>
+<input type="file" id="file-project" accept=".vsp,.json,application/json" hidden>
+
+<!-- =====================================================================
+     SCRIPTS (clássicos, sem ES modules — funcionam abrindo o arquivo direto)
+     Ordem de carga. As Entregas 2–4 adicionam os módulos comentados abaixo.
+     ===================================================================== -->
+<script src="js/core/state.js"></script>
+<script src="js/modules/text-styles.js"></script>
+<script src="js/modules/timeline-ui.js"></script>
+<script src="js/modules/preview.js"></script>
+<!-- ENTREGA 2: <script src="js/shaders/effects-library.js"></script> -->
+<!-- ENTREGA 2: <script src="js/core/webgl-engine.js"></script> -->
+<!-- ENTREGA 3: <script src="js/modules/text-engine.js"></script> -->
+<!-- ENTREGA 3: <script src="js/modules/speed-keyframes.js"></script> -->
+<!-- ENTREGA 3: <script src="js/modules/audio-engine.js"></script> -->
+<!-- ENTREGA 4: <script src="js/modules/timeline-ui.js"></script> -->
+<!-- ENTREGA 4: <script src="js/modules/exporter.js"></script> -->
+<!-- ENTREGA 4: <script src="js/app.js"></script> -->
+<script src="js/ui-shell.js"></script>
+</body>
+</html>
