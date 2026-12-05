@@ -281,13 +281,13 @@
     return {
       content: 'Seu texto aqui', style: 'default', font: 'Montserrat', size: 96, weight: 900,
       letterSpacing: 0, lineHeight: 1.1, align: 'center', case: 'none',
-      fill: { type: 'solid', c1: '#FFFFFF', c2: '#FFD400', c3: '#FF3D00', use3: false, angle: 90 },
+      fill: { type: 'solid', c1: '#FFFFFF', c2: '#FFD400', c3: '#FF3D00', use3: false, angle: 90, textureId: null, textureScale: 100 },
       stroke: { width: 0, color: '#000000', opacity: 100 },
       stroke2: { width: 0, color: '#000000', opacity: 100 },
       shadow: { color: '#000000', blur: 0, distance: 0, angle: 45, opacity: 0 },
       glow: { color: '#00E5FF', blur: 0, opacity: 0 },
       bg: { on: false, color: '#000000', opacity: 60, padX: 24, padY: 12, radius: 16 },
-      anim: { in: 'none', inDur: 0.4, loop: 'none', out: 'none', outDur: 0.4 },
+      anim: { in: 'none', inDur: 0.4, unit: 'letter', loop: 'none', out: 'none', outDur: 0.4 },
     };
   }
   function makeClip(type, props) {
@@ -619,6 +619,18 @@
     c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
     return c.toDataURL('image/jpeg', 0.7);
   }
+  async function videoHasAudio(file, video) {
+    if (video.audioTracks) return video.audioTracks.length > 0;
+    if (video.mozHasAudio !== undefined) return !!video.mozHasAudio;
+    if (!/mp4|quicktime/i.test(file.type) && !/\.(mp4|m4v|mov)$/i.test(file.name)) return false;
+    const span = 2 * 1024 * 1024, parts = [file.slice(0, span)];
+    if (file.size > span) parts.push(file.slice(Math.max(span, file.size - span)));
+    for (const part of parts) {
+      const bytes = new Uint8Array(await part.arrayBuffer());
+      for (let i = 0; i + 3 < bytes.length; i++) if (bytes[i] === 115 && bytes[i + 1] === 111 && bytes[i + 2] === 117 && bytes[i + 3] === 110) return true;
+    }
+    return false;
+  }
   async function probeFile(file, kind, url) {
     const info = { kind, duration: 5, width: 0, height: 0, thumb: null, hasAudio: false };
     if (kind === 'image') {
@@ -628,7 +640,7 @@
       const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
       await waitEvent(v, 'loadedmetadata', 20000, file.name);
       info.duration = v.duration; info.width = v.videoWidth; info.height = v.videoHeight;
-      info.hasAudio = v.audioTracks ? v.audioTracks.length > 0 : v.mozHasAudio !== undefined ? !!v.mozHasAudio : true;
+      info.hasAudio = await videoHasAudio(file, v);
       try { v.currentTime = Math.min(1, v.duration * 0.1); await waitEvent(v, 'seeked', 8000, 'miniatura'); info.thumb = drawThumb(v, info.width, info.height); } catch (e) { /* sem miniatura */ }
     } else {
       const a = document.createElement('audio'); a.preload = 'metadata'; a.src = url;
@@ -650,6 +662,23 @@
     try { await DB.open(); await DB.put('media', { key: P().meta.id + '/' + asset.id, projectId: P().meta.id, assetId: asset.id, blob: file, name: file.name, mime: file.type }); }
     catch (e) { notify('warn', 'Mídia importada, mas não consegui guardá-la no armazenamento do navegador (espaço insuficiente?).'); }
     return asset;
+  };
+  /** Guarda fontes próprias no mesmo armazenamento local das mídias e no projeto. */
+  Store.addFontFromFile = async (file) => {
+    if (!file || !/\.(ttf|otf|woff2?)$/i.test(file.name)) throw new Error('Escolha uma fonte .ttf, .otf, .woff ou .woff2.');
+    const id = uid('font'), family = 'Velocity_' + file.name.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_-]+/gi, '_').slice(0, 36) + '_' + id.slice(-5);
+    const asset = { id, name: file.name, kind: 'font', fontFamily: family, mime: file.type || 'font/otf', size: file.size, addedAt: Date.now(), missing: false };
+    Store.media.set(id, { blob: file, url: URL.createObjectURL(file) }); P().assets[id] = asset;
+    commit('Importar fonte', { topics: ['assets'] });
+    try { await DB.open(); await DB.put('media', { key: P().meta.id + '/' + id, projectId: P().meta.id, assetId: id, blob: file, name: file.name, mime: asset.mime }); }
+    catch (e) { notify('warn', 'Fonte adicionada ao projeto, mas não consegui guardá-la no armazenamento local.'); }
+    return asset;
+  };
+  /** Armazena o texto validado de uma LUT .cube dentro do projeto. */
+  Store.addLutAssetFromFile = async (file, cubeText, parsed) => {
+    if (!file || !parsed || !parsed.values) throw new Error('A LUT precisa ser validada antes de ser adicionada.');
+    const id = uid('lut'), asset = { id, name: file.name, kind: 'lut', lutId: id, cube: String(cubeText), size: parsed.size, title: parsed.title || file.name.replace(/\.cube$/i, ''), addedAt: Date.now(), missing: false };
+    P().assets[id] = asset; commit('Importar LUT', { topics: ['assets'] }); return asset;
   };
   Store.getAssetUrl = (id) => (Store.media.get(id) || {}).url || null;
   Store.relinkAsset = async (assetId, file) => {
@@ -774,7 +803,7 @@
     const styles = VS.textStyles || {};
     const props = { transform: { y: 25 }, text: deepMerge(defaultText(), { ...(styles[o.styleId] || {}), style: o.styleId || 'default', ...(o.text || {}) }) };
     const trackId = o.trackId || 't1';
-    const c = Store.addClip({ type: 'text', trackId, start: o.start, duration: o.duration || 3, props, name: props.text.content });
+    const c = Store.addClip({ type: 'text', trackId, start: o.start, duration: o.duration || 3, exact: !!o.exact, props, name: props.text.content });
     if (c) Store.select([c.id]); return c;
   };
   Store.addAdjustmentClip = (o = {}) => {

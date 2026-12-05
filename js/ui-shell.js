@@ -3,8 +3,8 @@
  * Camada de interação do "casco" do estúdio (Entrega 1): liga o HTML ao VS.Store.
  *  - abas, bottom-sheets no celular, painéis redimensionáveis, modais, menus, toasts
  *  - inspetor: sliders (duplo clique reseta), campos numéricos, keyframes ◆, rodas de cor, pilha de efeitos
- *  - importação de mídia (botão / arrastar), biblioteca, ações da timeline, exportação (estimativa)
- * O app.js (Entrega 4) passa a orquestrar tudo; este arquivo continua como a camada de UI.
+ *  - importação de mídia (botão / arrastar), biblioteca, ações da timeline e exportação
+ * O app.js completa os controles de transformação no player.
  */
 (function () {
   'use strict';
@@ -279,10 +279,28 @@
         <button class="btn-icon" data-fx-move="-1" aria-label="Subir" ${i === 0 ? 'disabled' : ''}><svg class="icon icon-sm" style="transform:rotate(180deg)"><use href="#i-chev-down"/></svg></button>
         <button class="btn-icon" data-fx-move="1" aria-label="Descer" ${i === c.effects.length - 1 ? 'disabled' : ''}><svg class="icon icon-sm"><use href="#i-chev-down"/></svg></button>
         <button class="btn-icon" data-fx-remove aria-label="Remover"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button></div>
-        <div class="fx-item-body"><div class="ctl" data-path="effects.${fx.id}.mix" data-label="Intensidade" data-min="0" data-max="100" data-step="1" data-default="100" data-unit="%" data-kf></div></div>`;
+        <div class="fx-item-body"><div class="ctl" data-path="effects.${fx.id}.mix" data-label="Intensidade" data-min="0" data-max="100" data-step="1" data-default="100" data-unit="%" data-kf></div>${effectControls(fx)}</div>`;
       box.appendChild(d);
     });
     hydrate(box); refreshControls();
+  }
+  function effectControls(fx) {
+    const defaults = VS.effectDefaults[fx.type] || {};
+    const labels = { amount:'Força',radius:'Raio',size:'Tamanho',speed:'Velocidade',angle:'Ângulo',threshold:'Limiar',frequency:'Frequência',decay:'Decaimento',strength:'Intensidade',scale:'Escala',samples:'Amostras',centerX:'Centro X',centerY:'Centro Y',softness:'Suavidade',value:'Ajuste',exposure:'Exposição',contrast:'Contraste',saturation:'Saturação',vibrance:'Vibração',temperature:'Temperatura',tint:'Matiz',lift:'Lift',gamma:'Gamma',gain:'Gain',scanlines:'Linhas',noise:'Ruído',segments:'Segmentos',focus:'Foco',width:'Largura',mirror:'Espelhamento',duty:'Ciclo',duration:'Duração',offset:'Deslocamento',highlights:'Realces',shadows:'Sombras',whites:'Brancos',blacks:'Pretos',roundness:'Arredondamento',intensity:'Intensidade',stops:'Stops',axis:'Eixo' };
+    return Object.entries(defaults).filter(([,v])=>typeof v==='number').map(([key,def])=>{
+      let min=0,max=1,step=.01,unit='';
+      if(['centerX','centerY','threshold','softness','duty','mirror','axis','focus','width'].includes(key)){min=0;max=1;step=.01;}
+      else if(['temperature','tint','value'].includes(key)){min=-1;max=1;step=.01;}
+      else if(key==='angle'){min=0;max=360;step=1;unit='°';}
+      else if(['samples','segments','size'].includes(key)){min=1;max=key==='size'?256:64;step=1;}
+      else if(key==='frequency'){min=0;max=60;step=.1;}
+      else if(key==='radius'){min=0;max=def>1?Math.max(10,def*2):Math.max(.05,def*4);step=def>1?.1:.001;}
+      else if(['decay','duration','speed'].includes(key)){min=0;max=Math.max(2,def*3);step=.05;unit='s';}
+      else if(['exposure','contrast','saturation','vibrance','lift','gamma','gain','highlights','shadows','whites','blacks','stops'].includes(key)){min=-2;max=2;step=.01;unit=key==='stops'?'st':'';}
+      else if(def>1){min=0;max=Math.max(100,def*2);step=1;}
+      const value=Number.isFinite(+fx.params[key])?+fx.params[key]:def;
+      return `<div class="ctl" data-path="effects.${fx.id}.params.${key}" data-label="${esc(labels[key]||key)}" data-min="${min}" data-max="${max}" data-step="${step}" data-default="${def}" data-unit="${unit}" data-kf></div>`;
+    }).join('');
   }
   $('#fx-stack').addEventListener('click', (e) => {
     const item = e.target.closest('.fx-item'), c = Store.getPrimaryClip(); if (!item || !c) return;
@@ -356,7 +374,7 @@
   }
   $('#exp-start').addEventListener('click', () => {
     if (!Store.duration) { toast('Adicione pelo menos um clipe antes de exportar.', 'warn'); return; }
-    if (VS.Exporter && VS.Exporter.start) VS.Exporter.start(); else toast('O exportador em alta qualidade (WebCodecs, 4K, 60/120 fps) chega na Entrega 4. Suas configurações já estão salvas.', 'info', 5000);
+    VS.Exporter.start();
   });
 
   /* ======================================================================
@@ -365,7 +383,7 @@
   let assetFilter = 'all';
   const fmtDur = (s) => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   function renderAssets() {
-    const assets = Object.values(Store.project.assets).sort((a, b) => b.addedAt - a.addedAt);
+    const assets = Object.values(Store.project.assets).filter(a=>['video','audio','image'].includes(a.kind)).sort((a, b) => b.addedAt - a.addedAt);
     const mk = (a) => {
       const d = document.createElement('div'); d.className = 'card asset-card' + (a.missing ? ' missing' : ''); d.dataset.asset = a.id; d.dataset.name = a.name; d.dataset.kind = a.kind; d.tabIndex = 0;
       const th = a.kind === 'audio' ? `<span class="thumb audio"><svg class="icon icon-lg"><use href="#i-music"/></svg><span class="dur">${fmtDur(a.duration)}</span></span>`
@@ -388,6 +406,27 @@
   $('#asset-grid').addEventListener('click', onAssetClick); $('#audio-grid').addEventListener('click', onAssetClick);
 
   function pickFile(sel, cb) { const i = $(sel); i.onchange = () => { const f = [...i.files]; i.value = ''; i.onchange = null; if (f.length) cb(f); }; i.click(); }
+  function syncFontOptions() {
+    const select=$('select[data-path="text.font"]'); if(!select||!Store.project)return;
+    Object.values(Store.project.assets).filter(a=>a.kind==='font').forEach(asset=>{
+      if(!$(`option[value="${CSS.escape(asset.fontFamily)}"]`,select)){const option=document.createElement('option');option.value=asset.fontFamily;option.textContent=asset.name;select.add(option);}
+    });
+  }
+  function selectedTextClips(){return Store.getSelectedClips().filter(c=>c.type==='text');}
+  function applyFontFile(file){const clips=selectedTextClips();if(!clips.length)return toast('Selecione uma camada de texto para usar a fonte.','warn');
+    Store.addFontFromFile(file).then(asset=>{const option=document.createElement('option');option.value=asset.fontFamily;option.textContent=asset.name;const select=$('select[data-path="text.font"]');if(select&&!$(`option[value="${CSS.escape(asset.fontFamily)}"]`,select))select.add(option);
+      Store.transaction('Aplicar fonte',()=>clips.forEach(c=>Store.setClipProp(c.id,'text.font',asset.fontFamily)));toast('Fonte adicionada: '+asset.name,'success');
+    }).catch(error=>toast(error.message||'Não consegui carregar essa fonte.','error',4500));}
+  async function applyCubeFile(file){const clips=Store.getSelectedClips().filter(c=>c.type==='video'||c.type==='adjustment');if(!clips.length)return toast('Selecione um clipe ou camada de ajuste para aplicar a LUT.','warn');
+    try{const text=await file.text(),parsed=VS.WebGLEngine.parseCube(text),asset=await Store.addLutAssetFromFile(file,text,parsed);VS.WebGLEngine.registerLut(asset.id,parsed);
+      Store.transaction('Aplicar LUT',()=>clips.forEach(c=>Store.setLut(c.id,{id:asset.id,name:asset.title,intensity:100})));toast('LUT importada e aplicada: '+asset.title,'success');
+    }catch(error){toast(error.message||'O arquivo .cube não pôde ser lido.','error',5000);}}
+  function applyTextureFile(file){const clips=selectedTextClips();if(!clips.length)return toast('Selecione uma camada de texto para usar a textura.','warn');
+    Store.addAssetFromFile(file).then(asset=>{Store.transaction('Aplicar textura',()=>clips.forEach(c=>{Store.setClipProp(c.id,'text.fill.type','texture');Store.setClipProp(c.id,'text.fill.textureId',asset.id);}));toast('Textura aplicada ao texto.','success');}).catch(error=>toast(error.message||'A imagem não pôde ser carregada.','error',4500));}
+  function parseTimestamp(value){const m=/^(\d{2}):(\d{2}):(\d{2})[,.](\d{3})$/.exec(value.trim());return m?+m[1]*3600+ +m[2]*60+ +m[3]+ +m[4]/1000:NaN;}
+  async function importSubtitles(file){try{const content=await file.text(),cues=[];for(const block of content.replace(/\r/g,'').split(/\n\s*\n/)){const lines=block.split('\n'),index=lines.findIndex(line=>line.includes('-->'));if(index<0)continue;const match=/([^\s]+)\s*-->\s*([^\s]+)/.exec(lines[index]);if(!match)continue;const start=parseTimestamp(match[1]),end=parseTimestamp(match[2]),text=lines.slice(index+1).join('\n').replace(/<[^>]*>/g,'').trim();if(Number.isFinite(start)&&Number.isFinite(end)&&end>start&&text)cues.push({start,end,text});}
+      if(!cues.length)throw new Error('O arquivo não contém legendas SRT ou WebVTT válidas.');Store.transaction('Importar legendas',()=>cues.forEach(cue=>Store.addTextClip({trackId:'t2',start:cue.start,duration:cue.end-cue.start,exact:true,text:{content:cue.text,anim:{in:'fade-blur',out:'fade-out',unit:'word'}}})));toast(cues.length+' legendas adicionadas à timeline.','success',3500);
+    }catch(error){toast(error.message||'Não foi possível importar as legendas.','error',5000);}}
   async function importFiles(files) {
     let ok = 0;
     for (const f of files) {
@@ -405,7 +444,10 @@
   document.addEventListener('click', (e) => {
     const i = e.target.closest('[data-import]'); if (!i) return;
     if (i.dataset.import === 'audio') fileAudio.click();
-    else toast({ cube: 'A importação de LUT .cube chega com o motor WebGL (Entrega 2).', font: 'O upload de fontes chega com o motor de texto (Entrega 3).', texture: 'Preenchimento por textura chega com o motor de texto (Entrega 3).' }[i.dataset.import], 'info', 4500);
+    else if(i.dataset.import==='cube')pickFile('#file-cube',files=>applyCubeFile(files[0]));
+    else if(i.dataset.import==='font')pickFile('#file-font',files=>applyFontFile(files[0]));
+    else if(i.dataset.import==='texture')pickFile('#file-texture',files=>applyTextureFile(files[0]));
+    else if(i.dataset.import==='srt')pickFile('#file-srt',files=>importSubtitles(files[0]));
   });
   ['dragenter', 'dragover'].forEach((ev) => document.addEventListener(ev, (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); $('#dropzone').classList.add('over'); } }));
   ['dragleave', 'drop'].forEach((ev) => document.addEventListener(ev, () => $('#dropzone').classList.remove('over')));
@@ -538,10 +580,11 @@
     reverse() { if (!sel().length) return toast('Selecione um clipe.', 'warn'); Store.toggleReverse(sel()); },
     detach() { const c = Store.getPrimaryClip(); if (!c) return toast('Selecione um clipe de vídeo.', 'warn'); Store.detachAudio(c.id); },
     marker() { Store.addMarker(Store.ui.playhead); },
-    beats() { toast('A detecção automática de batidas (FFT) chega com o motor de áudio (Entrega 3).', 'info', 4500); },
+    beats() { if (VS.AudioEngine) return VS.AudioEngine.detectBeats(); toast('O motor de áudio não está disponível neste navegador.', 'error'); },
   };
   $$('[data-tl]').forEach((b) => b.addEventListener('click', () => tlActions[b.dataset.tl]()));
   $('#btn-detect-beats').addEventListener('click', tlActions.beats);
+  $('#btn-sync-beats').addEventListener('click', () => VS.AudioEngine ? VS.AudioEngine.syncCuts() : toast('O motor de áudio não está disponível neste navegador.', 'error'));
   $('#btn-clear-beats').addEventListener('click', () => { Store.clearBeatMarkers(); });
 
   /* ======================================================================
@@ -601,10 +644,10 @@
   /* ======================================================================
    * LIGAÇÃO COM O STORE (eventos → UI)
    * ==================================================================== */
-  const rerender = () => { renderAssets(); syncTracks(); syncDuration(); reflectSettings(); syncInspector(); syncTimecodes(); syncZoom(); syncTool(); syncSnap(); syncGuides(); syncHistory(); syncSave(); };
+  const rerender = () => { renderAssets(); syncFontOptions(); syncTracks(); syncDuration(); reflectSettings(); syncInspector(); syncTimecodes(); syncZoom(); syncTool(); syncSnap(); syncGuides(); syncHistory(); syncSave(); };
   Store.on('project', rerender);
   Store.on('settings', reflectSettings);
-  Store.on('assets', renderAssets);
+  Store.on('assets', () => { renderAssets(); syncFontOptions(); });
   Store.on('tracks', syncTracks);
   Store.on('clips', () => { syncDuration(); const c = Store.getPrimaryClip(); if (c) { syncInspector(); } });
   Store.on('duration', syncDuration);

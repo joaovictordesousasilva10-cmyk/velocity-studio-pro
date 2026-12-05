@@ -384,10 +384,11 @@
             <i class="grid-third"></i><i class="safe-area"></i>
           </div>
           <div class="tf-box" id="tf-box" hidden>
-            <i class="hd" data-h="nw"></i><i class="hd" data-h="n"></i><i class="hd" data-h="ne"></i>
-            <i class="hd" data-h="e"></i><i class="hd" data-h="se"></i><i class="hd" data-h="s"></i>
-            <i class="hd" data-h="sw"></i><i class="hd" data-h="w"></i>
-            <i class="rot-line"></i><i class="rot" data-h="rot"></i>
+            <i class="move" data-h="move" role="button" tabindex="0" aria-label="Mover clipe no player"></i>
+            <i class="hd" data-h="nw" role="button" tabindex="0" aria-label="Redimensionar pelo canto superior esquerdo"></i><i class="hd" data-h="n" role="button" tabindex="0" aria-label="Redimensionar pelo centro superior"></i><i class="hd" data-h="ne" role="button" tabindex="0" aria-label="Redimensionar pelo canto superior direito"></i>
+            <i class="hd" data-h="e" role="button" tabindex="0" aria-label="Redimensionar pela lateral direita"></i><i class="hd" data-h="se" role="button" tabindex="0" aria-label="Redimensionar pelo canto inferior direito"></i><i class="hd" data-h="s" role="button" tabindex="0" aria-label="Redimensionar pelo centro inferior"></i>
+            <i class="hd" data-h="sw" role="button" tabindex="0" aria-label="Redimensionar pelo canto inferior esquerdo"></i><i class="hd" data-h="w" role="button" tabindex="0" aria-label="Redimensionar pela lateral esquerda"></i>
+            <i class="rot-line"></i><i class="rot" data-h="rot" role="button" tabindex="0" aria-label="Girar clipe"></i>
           </div>
         </div>
         <div class="stage-empty" id="stage-empty">
@@ -476,6 +477,7 @@
               <option>Montserrat</option><option>Bebas Neue</option><option>Anton</option><option>Poppins</option><option>Cinzel</option><option>Orbitron</option><option>Oswald</option><option>Playfair Display</option><option>Bangers</option><option>Inter</option><option>Archivo Black</option><option>Raleway</option><option>Rubik</option><option>Teko</option><option>Russo One</option><option>Permanent Marker</option><option>Righteous</option><option>Staatliches</option><option>Bungee</option><option>Lobster</option><option>Pacifico</option><option>League Spartan</option><option value="custom">Minha fonte (.ttf/.otf)</option>
             </select></label>
             <div class="sect-actions"><button class="btn" data-import="font"><svg class="icon"><use href="#i-upload"/></svg>Enviar fonte .ttf / .otf</button></div>
+            <div class="sect-actions"><button class="btn" data-import="srt"><svg class="icon"><use href="#i-type"/></svg>Importar legendas .srt / .vtt</button></div>
             <div class="ctl" data-path="text.size" data-label="Tamanho" data-min="8" data-max="400" data-step="1" data-default="96" data-unit="px"></div>
             <label class="field"><span>Peso</span><select class="select" data-path="text.weight" data-number><option value="400">Regular 400</option><option value="500">Medium 500</option><option value="600">Semibold 600</option><option value="700">Bold 700</option><option value="800">ExtraBold 800</option><option value="900">Black 900</option></select></label>
             <div class="ctl" data-path="text.letterSpacing" data-label="Espaçamento" data-min="-10" data-max="100" data-step="0.5" data-default="0" data-unit="px"></div>
@@ -490,6 +492,7 @@
             <label class="switch-row"><span>Usar 3ª cor no gradiente</span><input type="checkbox" class="switch" data-path="text.fill.use3"></label>
             <div class="ctl no-kf" data-path="text.fill.angle" data-label="Ângulo" data-min="0" data-max="360" data-step="1" data-default="90" data-unit="°"></div>
             <div class="sect-actions"><button class="btn" data-import="texture"><svg class="icon"><use href="#i-image"/></svg>Enviar textura</button></div>
+            <div class="ctl no-kf" data-path="text.fill.textureScale" data-label="Escala da textura" data-min="20" data-max="500" data-step="5" data-default="100" data-unit="%"></div>
           </div></details>
 
           <details class="sect"><summary>Contorno (Stroke)<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
@@ -525,6 +528,7 @@
 
           <details class="sect"><summary>Animação<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
             <label class="field"><span>Entrada</span><select class="select" data-path="text.anim.in"><option value="none">Nenhuma</option><option value="typewriter">Typewriter</option><option value="pop">Pop / Bounce</option><option value="slide-up">Slide Up (máscara)</option><option value="fade-blur">Fade Blur</option><option value="zoom-slam">Zoom Slam</option><option value="wave">Wave por letra</option><option value="glitch-in">Glitch In</option></select></label>
+            <label class="field"><span>Animar por</span><select class="select" data-path="text.anim.unit"><option value="letter">Letra</option><option value="word">Palavra</option></select></label>
             <div class="ctl no-kf" data-path="text.anim.inDur" data-label="Duração entrada" data-min="0.05" data-max="3" data-step="0.05" data-default="0.4" data-unit="s"></div>
             <label class="field"><span>Loop</span><select class="select" data-path="text.anim.loop"><option value="none">Nenhum</option><option value="float">Flutuar</option><option value="pulse">Pulsar na batida</option><option value="shake">Tremor sutil</option><option value="shine">Brilho correndo</option></select></label>
             <label class="field"><span>Saída</span><select class="select" data-path="text.anim.out"><option value="none">Nenhuma</option><option value="fade-out">Fade Out</option><option value="zoom-out">Zoom Out</option><option value="slide-down">Slide Down</option><option value="blur-out">Blur Out</option></select></label>
@@ -624,6 +628,7 @@
           </div></details>
           <details class="sect" open><summary>Beat Sync<svg class="icon icon-sm chev"><use href="#i-chev-down"/></svg></summary><div class="sect-body">
             <button class="btn btn-primary btn-block" id="btn-detect-beats"><svg class="icon"><use href="#i-activity"/></svg>Detectar batidas (Auto Beat)</button>
+            <button class="btn btn-block btn-ghost" id="btn-sync-beats"><svg class="icon"><use href="#i-scissors"/></svg>Sincronizar cortes na batida</button>
             <div class="ctl no-kf" data-path="beatSensitivity" data-label="Sensibilidade" data-min="0" data-max="100" data-step="1" data-default="50" data-unit="%" data-local></div>
             <div class="field"><span>BPM</span><span class="mono" id="bpm-readout">—</span></div>
             <button class="btn btn-block btn-ghost" id="btn-clear-beats">Limpar marcadores de batida</button>
@@ -708,6 +713,7 @@
         <div class="export-progress" id="export-progress" hidden>
           <div class="progress"><i id="export-bar"></i></div>
           <div class="export-stats mono"><span id="export-pct">0%</span><span id="export-eta">—</span><span id="export-speed">—</span></div>
+          <button class="btn btn-block" id="exp-cancel-job" hidden>Cancelar renderização</button>
         </div>
       </div>
       <div class="export-form" id="export-form">
@@ -769,6 +775,7 @@
 <input type="file" id="file-cube" accept=".cube" hidden>
 <input type="file" id="file-font" accept=".ttf,.otf,.woff,.woff2" hidden>
 <input type="file" id="file-texture" accept="image/*" hidden>
+<input type="file" id="file-srt" accept=".srt,.vtt,text/vtt,application/x-subrip" hidden>
 <input type="file" id="file-project" accept=".vsp,.json,application/json" hidden>
 
 <!-- =====================================================================
@@ -778,15 +785,14 @@
 <script src="js/core/state.js"></script>
 <script src="js/modules/text-styles.js"></script>
 <script src="js/modules/timeline-ui.js"></script>
+<script src="js/shaders/effects-library.js"></script>
+<script src="js/core/webgl-engine.js"></script>
+<script src="js/modules/text-engine.js"></script>
+<script src="js/modules/speed-keyframes.js"></script>
+<script src="js/modules/audio-engine.js"></script>
 <script src="js/modules/preview.js"></script>
-<!-- ENTREGA 2: <script src="js/shaders/effects-library.js"></script> -->
-<!-- ENTREGA 2: <script src="js/core/webgl-engine.js"></script> -->
-<!-- ENTREGA 3: <script src="js/modules/text-engine.js"></script> -->
-<!-- ENTREGA 3: <script src="js/modules/speed-keyframes.js"></script> -->
-<!-- ENTREGA 3: <script src="js/modules/audio-engine.js"></script> -->
-<!-- ENTREGA 4: <script src="js/modules/timeline-ui.js"></script> -->
-<!-- ENTREGA 4: <script src="js/modules/exporter.js"></script> -->
-<!-- ENTREGA 4: <script src="js/app.js"></script> -->
+<script src="js/modules/exporter.js"></script>
+<script src="js/app.js"></script>
 <script src="js/ui-shell.js"></script>
 </body>
 </html>

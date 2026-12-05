@@ -120,8 +120,14 @@ body.is-resizing iframe, body.is-resizing canvas { pointer-events: none; }
   linear-gradient(0deg, transparent calc(33.333% - .5px), rgba(255, 255, 255, .35) calc(33.333% - .5px) calc(33.333% + .5px), transparent calc(33.333% + .5px) calc(66.666% - .5px), rgba(255, 255, 255, .35) calc(66.666% - .5px) calc(66.666% + .5px), transparent calc(66.666% + .5px)); }
 .safe-area { position: absolute; inset: 7% 5%; display: none; border: 1px dashed rgba(255, 214, 10, .7); border-radius: 6px; }
 .stage.show-grid .grid-third, .stage.show-safe .safe-area { display: block; }
-.tf-box { position: absolute; border: 1.5px solid var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); pointer-events: none; }
-.tf-box .hd, .tf-box .rot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; background: #fff; border: 2px solid var(--accent); border-radius: 3px; pointer-events: auto; touch-action: none; }
+.tf-box { position: absolute; border: 1.5px solid var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); pointer-events: none; transform: translate(-50%, -50%); }
+.tf-box .hd, .tf-box .rot, .tf-box .move { position: absolute; pointer-events: auto; touch-action: none; }
+.tf-box .hd { width: var(--handle-size, 40px); height: var(--handle-size, 40px); margin: 0; transform: translate(-50%, -50%); display: grid; place-items: center; background: transparent; border: 0; border-radius: 50%; z-index: 2; }
+.tf-box .hd::after { content: ""; width: 12px; height: 12px; background: #fff; border: 2px solid var(--accent); border-radius: 3px; box-shadow: 0 1px 4px #000; }
+.tf-box [role="button"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tf-box .move { inset: var(--handle-inset, 20px); cursor: move; z-index: 1; }
+.tf-box .rot { width: var(--handle-size, 40px); height: var(--handle-size, 40px); margin: 0; transform: translate(-50%, -50%); border-radius: 50%; cursor: grab; background: transparent; z-index: 3; }
+.tf-box .rot::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; }
 .tf-box .hd[data-h="nw"] { left: 0; top: 0; cursor: nwse-resize; } .tf-box .hd[data-h="n"] { left: 50%; top: 0; cursor: ns-resize; } .tf-box .hd[data-h="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
 .tf-box .hd[data-h="e"] { left: 100%; top: 50%; cursor: ew-resize; } .tf-box .hd[data-h="se"] { left: 100%; top: 100%; cursor: nwse-resize; } .tf-box .hd[data-h="s"] { left: 50%; top: 100%; cursor: ns-resize; }
 .tf-box .hd[data-h="sw"] { left: 0; top: 100%; cursor: nesw-resize; } .tf-box .hd[data-h="w"] { left: 0; top: 50%; cursor: ew-resize; }
